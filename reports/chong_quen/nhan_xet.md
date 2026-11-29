@@ -46,3 +46,9 @@ So với T2 trung bình 3 seed:
 - Ưu tiên thước đo nhãn người gán vì các thước đo camera ngoài đang chấm bằng yolov8x (vòng tròn với nhãn giả). `t2_ghep_nocctv` cao nhất SOICT mAP50 (0,803) và mAP50-95 (0,432), xe máy SOICT 0,895, đạt tiêu chí xe tải ≥ 0,65 (0,657), Ấn Độ ô tô cao nhất (0,725); không dùng khung Đà Nẵng nên đơn giản hơn `t2_tron`.
 - Kết luận về "chưng cất nhãn giả": **nhãn giả yolov8x thuần không cải thiện được thước đo nhãn người gán**; thứ giúp là thêm khung SOICT/VNv3 cùng camera với nhãn người gán gốc + bù hộp ô tô/xe buýt yolov8x bỏ sót. Đây là thêm dữ liệu cùng miền hơn là chưng cất.
 - Tiếp theo trên cấu hình này: 50 epoch (`g_e50`), λ_rel 0,4 / 2,0 (`g_lam04`, `g_lam20`, 30 epoch để so cùng điều kiện), thêm seed 0.
+
+### Cấu hình thắng train 50 epoch (`g_e50`, close_mosaic 10), 1 seed, 29/11
+- So với cùng cấu hình 30 epoch (`t2_ghep_nocctv`): SOICT mAP50 0,810 (0,803), xe máy SOICT 0,900 (0,895), xe tải 0,674 (0,657), test v10 0,759 (0,754) — tăng nhẹ nhưng đều ở mọi cột nhãn người gán; mAP50-95 0,433 ≈ 0,432.
+- Camera ngoài tăng rõ hơn: ngã tư xe máy 0,945 (0,891), ngã tư ô tô 0,806 (0,772, lần đầu vượt COCO 0,770), camera VN 0,830 (0,807), mAP tập ngoài 0,512 (0,494). Ấn Độ ô tô 0,717 ≈ 0,725.
+- Với L2-SP, train lâu hơn KHÔNG làm quên thêm kiến thức COCO (ngược với lo ngại ban đầu): lực kéo về COCO giữ backbone, còn lr cosine kéo dài giúp hội tụ tốt hơn. best.pt ở epoch 48/50 (val mAP50 0,839), chưa bão hoà rõ.
+- Chênh 30 → 50 epoch ở SOICT (+0,007) chỉ ~1,7 SD của T2 → cần thêm seed nếu muốn khẳng định; ở camera ngoài chênh lớn hơn (ngã tư +0,054 ≈ 3 SD).
