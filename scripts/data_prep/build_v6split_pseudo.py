@@ -41,6 +41,10 @@ chạy lại yolov8x.
 Chạy: python scripts/data_prep/build_v6split_pseudo.py [--conf 0.6] [--mode gia|ghep]
   --mode ghep → thêm hậu tố _ghep vào tên bộ / yaml / báo cáo
   --no-cctv   → bỏ khung camera Đà Nẵng (hậu tố _nocctv); dùng để tách ảnh hưởng của nguồn này
+  --mode tron → khung SOICT/VNv3 theo chế độ ghép, khung Đà Nẵng theo nhãn giả thuần (hậu tố _tron).
+               Lý do (29/11): bản ghép làm tụt AP xe máy SOICT 0,883 → 0,829, bỏ khung Đà Nẵng thì lên
+               0,895 → nhãn người gán Đà Nẵng (thiếu xe máy đang chạy) là thủ phạm; bản nhãn giả thuần
+               trên cùng khung Đà Nẵng không làm tụt (0,877).
   conf 0.6 → data/merged_v6split_pseudo,       data/data_v6split_pseudo.yaml
   conf 0.5 → data/merged_v6split_pseudo_c50,   data/data_v6split_pseudo_c50.yaml (tương tự 0.7 → _c70)
 Báo cáo: reports/v6split_pseudo[_cXX]/manifest.json + preview_*.jpg
@@ -277,7 +281,7 @@ def make_label(img, dets, thr, st, hb: np.ndarray | None = None):
 
 
 def main(thr: float, mode: str = "gia", no_cctv: bool = False):
-    sfx = ("" if abs(thr - 0.6) < 1e-6 else f"_c{int(round(thr * 100))}") + ("_ghep" if mode == "ghep" else "") \
+    sfx = ("" if abs(thr - 0.6) < 1e-6 else f"_c{int(round(thr * 100))}") + {"gia": "", "ghep": "_ghep", "tron": "_tron"}[mode] \
         + ("_nocctv" if no_cctv else "")
     out = ROOT / "data" / f"merged_v6split_pseudo{sfx}"
     yaml = ROOT / "data" / f"data_v6split_pseudo{sfx}.yaml"
@@ -310,7 +314,8 @@ def main(thr: float, mode: str = "gia", no_cctv: bool = False):
     st, by_src, files = Counter(), Counter(), defaultdict(list)
     for src, p in frames:
         img = cv2.imread(str(p))
-        hb = human_boxes(p, img.shape[1], img.shape[0]) if mode == "ghep" else None
+        use_human = mode == "ghep" or (mode == "tron" and src != "vn_cctv")
+        hb = human_boxes(p, img.shape[1], img.shape[0]) if use_human else None
         rows, _ = make_label(img, cache[str(p.relative_to(ROOT))], thr, st, hb)
         if not rows:
             st["skip_no_label"] += 1
@@ -328,7 +333,7 @@ def main(thr: float, mode: str = "gia", no_cctv: bool = False):
             if line.strip():
                 tb[NAMES[int(line.split()[0])]] += 1
     counts = {sp: len(list((out / "images" / sp).glob("*.jpg"))) for sp in SPLITS}
-    yaml.write_text(f"# T2 + khung VN {'nhãn người gán + bù' if mode == 'ghep' else 'nhãn giả'} yolov8x "
+    yaml.write_text(f"# T2 + khung VN {dict(gia='nhãn giả', ghep='nhãn người gán + bù', tron='ghép SOICT/VNv3 + nhãn giả Đà Nẵng')[mode]} yolov8x "
                     f"(conf >= {thr}) — build_v6split_pseudo.py --mode {mode}\n"
                     f"path: {out}\ntrain: images/train\nval:   images/val\ntest:  images/test\n\n"
                     "nc: 4\nnames:\n  0: motorcycle\n  1: car\n  2: bus\n  3: truck\n")
@@ -339,7 +344,9 @@ def main(thr: float, mode: str = "gia", no_cctv: bool = False):
                      "truck": "tô xám mọi hộp (COCO gộp bán tải)",
                      "car/bus trùng truck tự tin hơn (IoU>=0.6)": "tô xám",
                      **({"ghep": "giữ nhãn người gán; chỉ áp các luật trên cho hộp yolov8x KHÔNG trùng hộp người "
-                                 "gán (IoU < 0.3 và IoA < 0.6)"} if mode == "ghep" else {})},
+                                 "gán (IoU < 0.3 và IoA < 0.6)" + (" — chỉ SOICT/VNv3, Đà Nẵng dùng nhãn giả"
+                                                                   if mode == "tron" else "")}
+                        if mode in ("ghep", "tron") else {})},
            "selected": sel_stats, "dedup_dropped": dropped, "dedup_held_images": n_held,
            "pseudo_images_by_source": dict(by_src), "label_stats": dict(st),
            "counts": counts, "train_boxes": dict(tb),
@@ -367,8 +374,9 @@ def main(thr: float, mode: str = "gia", no_cctv: bool = False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--conf", type=float, default=0.6, help="ngưỡng conf để gán nhãn (dưới ngưỡng, trên 0,3 → tô xám)")
-    ap.add_argument("--mode", choices=["gia", "ghep"], default="gia",
-                    help="gia: chỉ nhãn giả yolov8x; ghep: nhãn người gán + bù hộp yolov8x không trùng")
+    ap.add_argument("--mode", choices=["gia", "ghep", "tron"], default="gia",
+                    help="gia: chỉ nhãn giả yolov8x; ghep: nhãn người gán + bù hộp yolov8x không trùng; "
+                         "tron: ghep cho SOICT/VNv3, gia cho Đà Nẵng")
     ap.add_argument("--no-cctv", action="store_true", help="bỏ khung camera Đà Nẵng")
     a = ap.parse_args()
     main(a.conf, a.mode, a.no_cctv)

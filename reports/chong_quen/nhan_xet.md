@@ -30,3 +30,9 @@ So với T2 trung bình 3 seed:
 - **Trái với dự đoán từ bước kiểm tra nhãn**, xe máy SOICT chỉ giảm nhẹ 0,877 (0,883 ± 0,001): nhiều khung SOICT bị loại vì không còn hộp nào (còn 563/878 ngày, 172/932 đêm), và phần lớn khung giữ lại là Đà Nẵng.
 - CẢNH BÁO vòng tròn: ngã tư, Ấn Độ, camera VN và "mAP tập ngoài" đều chấm theo nhãn yolov8x — model học trực tiếp nhãn yolov8x được lợi ở chính các thước đo này. Phần tăng đáng tin hơn là cột nhãn người gán: SOICT/v10 không đổi, tức nhãn giả **không làm hại** dữ liệu người gán; lợi thật trên camera ngoài cần nhãn sửa tay để khẳng định.
 - So với bản ghép: nhãn giả thuần giữ được xe máy SOICT (0,877 vs 0,829) nhưng xe tải thấp hơn (0,634 vs 0,697). Xe máy SOICT tụt ở bản ghép nhiều khả năng do nhãn người gán của khung mới (đang kiểm tra bằng `t2_ghep_nocctv`).
+
+### T2 + ghép bỏ khung Đà Nẵng (`t2_ghep_nocctv`), 1 seed, 29/11
+- Xe máy SOICT 0,895 (T2 0,883 ± 0,001; ghép đủ 0,829) → **nhãn người gán của khung Đà Nẵng là nguyên nhân làm tụt xe máy SOICT**.
+- Thước đo nhãn người gán tốt nhất từ trước tới nay: SOICT mAP50 **0,803** (0,789 ± 0,004, ~3,5 SD), mAP50-95 0,432 (T2 0,422); xe tải 0,657 (+1,7 SD); test v10 0,754 ngang.
+- Mất phần lợi ở thước đo camera ngoài: ngã tư xe máy 0,891, camera VN 0,807, mAP tập ngoài 0,494 ≈ T2 → phần tăng ở các cột này của bản ghép/nhãn giả đến từ khung Đà Nẵng.
+- Ghép SOICT/VNv3 (nhãn người gán + bù) giúp thật trên SOICT; khung Đà Nẵng nhãn giả (không phải nhãn người gán) giúp camera ngoài mà không hại SOICT → chạy `t2_tron` = ghép SOICT/VNv3 + nhãn giả Đà Nẵng.
