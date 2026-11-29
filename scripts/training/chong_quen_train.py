@@ -13,6 +13,7 @@ Mọi run dùng đúng cấu hình S2 (V6split, không freeze, 30 epoch, imgsz 9
   t2_ghep / t2_ghep50 / t2_ghep70 : như t2_truckx2 + cùng khung VN đó với nhãn NGƯỜI GÁN gốc + bù hộp yolov8x
                 không trùng (build_v6split_pseudo.py --mode ghep); t2_ghep_nocctv: bỏ khung Đà Nẵng (--no-cctv)
   t2_tron     : ghép cho khung SOICT/VNv3 + nhãn giả thuần cho khung Đà Nẵng (--mode tron)
+  g_e50 / g_lam04 / g_lam20 : như t2_ghep_nocctv nhưng 50 epoch (close_mosaic 10) / λ_rel 0.4 / λ_rel 2.0
   probe    : chạy ngắn với λ = 0 để đo λ_c (xem dưới) và kiểm tra trainer
 
 Cài đặt: phạt được cộng trực tiếp vào gradient trong optimizer_step (sau khi unscale AMP, trước clip/step):
@@ -75,6 +76,10 @@ RUNS_CFG = {
     "t2_tron": dict(name="ck_t2_tron60", lam=1.0, data=ROOT / "data" / "data_v6split_pseudo_tron.yaml"),  # ghép SOICT/VNv3 + nhãn giả Đà Nẵng
     "t2_ghep_nocctv": dict(name="ck_t2_ghep60_nocctv", lam=1.0,
                            data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),  # bỏ khung Đà Nẵng
+    # cấu hình thắng mục 2 (t2_ghep_nocctv): train dài và dò lại λ khi đã có COCO replay
+    "g_e50": dict(name="ck_g_e50", lam=1.0, epochs=50, data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),
+    "g_lam04": dict(name="ck_g_lam04", lam=0.4, data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),
+    "g_lam20": dict(name="ck_g_lam20", lam=2.0, data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),
     "probe": dict(name="cq_probe", lam=0.0, probe=True),
 }
 

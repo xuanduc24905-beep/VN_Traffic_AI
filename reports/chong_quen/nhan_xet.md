@@ -36,3 +36,13 @@ So với T2 trung bình 3 seed:
 - Thước đo nhãn người gán tốt nhất từ trước tới nay: SOICT mAP50 **0,803** (0,789 ± 0,004, ~3,5 SD), mAP50-95 0,432 (T2 0,422); xe tải 0,657 (+1,7 SD); test v10 0,754 ngang.
 - Mất phần lợi ở thước đo camera ngoài: ngã tư xe máy 0,891, camera VN 0,807, mAP tập ngoài 0,494 ≈ T2 → phần tăng ở các cột này của bản ghép/nhãn giả đến từ khung Đà Nẵng.
 - Ghép SOICT/VNv3 (nhãn người gán + bù) giúp thật trên SOICT; khung Đà Nẵng nhãn giả (không phải nhãn người gán) giúp camera ngoài mà không hại SOICT → chạy `t2_tron` = ghép SOICT/VNv3 + nhãn giả Đà Nẵng.
+
+### T2 + trộn (ghép SOICT/VNv3 + nhãn giả Đà Nẵng, `t2_tron`), 1 seed, 29/11
+- Nhãn người gán ≈ bản bỏ Đà Nẵng: SOICT 0,801, xe máy 0,880, xe tải 0,648, test v10 0,760.
+- Thước đo camera ngoài chỉ ngang T2 (ngã tư xe máy 0,913, camera VN 0,798, mAP tập ngoài 0,488) — không giữ được phần tăng của `t2_pseudo` (0,940 / 0,820 / 0,526) dù dùng cùng khung Đà Nẵng nhãn giả.
+  → Phần tăng ở `t2_pseudo` nhiều khả năng do khung SOICT nhãn giả dạy model "giống yolov8x" (đúng kiểu mốc chấm, vòng tròn) và/hoặc dao động seed (ngã tư SD 0,017); khung Đà Nẵng nhãn giả không có lợi đo được.
+
+### Chọn cấu hình thắng mục 2: `t2_ghep_nocctv`
+- Ưu tiên thước đo nhãn người gán vì các thước đo camera ngoài đang chấm bằng yolov8x (vòng tròn với nhãn giả). `t2_ghep_nocctv` cao nhất SOICT mAP50 (0,803) và mAP50-95 (0,432), xe máy SOICT 0,895, đạt tiêu chí xe tải ≥ 0,65 (0,657), Ấn Độ ô tô cao nhất (0,725); không dùng khung Đà Nẵng nên đơn giản hơn `t2_tron`.
+- Kết luận về "chưng cất nhãn giả": **nhãn giả yolov8x thuần không cải thiện được thước đo nhãn người gán**; thứ giúp là thêm khung SOICT/VNv3 cùng camera với nhãn người gán gốc + bù hộp ô tô/xe buýt yolov8x bỏ sót. Đây là thêm dữ liệu cùng miền hơn là chưng cất.
+- Tiếp theo trên cấu hình này: 50 epoch (`g_e50`), λ_rel 0,4 / 2,0 (`g_lam04`, `g_lam20`, 30 epoch để so cùng điều kiện), thêm seed 0.

@@ -59,6 +59,10 @@ MODELS.update({
     "t2_ghep70": f"{R}/ck_t2_ghep70/weights/best.pt",
     "t2_tron": f"{R}/ck_t2_tron60/weights/best.pt",
     "t2_ghep_nocctv": f"{R}/ck_t2_ghep60_nocctv/weights/best.pt",
+    "t2_ghep_nocctv_s0": f"{R}/ck_t2_ghep60_nocctv_s0/weights/best.pt",
+    "g_e50": f"{R}/ck_g_e50/weights/best.pt",
+    "g_lam04": f"{R}/ck_g_lam04/weights/best.pt",
+    "g_lam20": f"{R}/ck_g_lam20/weights/best.pt",
 })
 
 
@@ -116,6 +120,7 @@ def deploy_recall(weights: str, is_coco: bool, ims, ref) -> dict:
 # Nhóm hạt giống: cùng cấu hình, khác seed → bảng trung bình ± độ lệch chuẩn (SD mẫu, n-1)
 SEED_GROUPS = {
     "t2_truckx2 (seed 42, 0, 1)": ["t2_truckx2", "t2_truckx2_s0", "t2_truckx2_s1"],
+    "t2_ghep_nocctv (seed 42, 0)": ["t2_ghep_nocctv", "t2_ghep_nocctv_s0"],
 }
 NOTES = OUT / "nhan_xet.md"  # nhận xét viết tay, được nối vào cuối results.md
 
