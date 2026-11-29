@@ -23,6 +23,7 @@ Ngã tư: tỉ lệ bắt trúng xe yolov8x thấy (mốc thiên về COCO). SOI
 | t2_truckx2_s0 | 0.918 / 0.973 | 0.757 | 0.793 | 0.881 / 0.642 | 0.760 | 0.716 | 0.798 | 11 | 0.488 |
 | t2_truckx2_s1 | 0.885 / 0.973 | 0.760 | 0.787 | 0.883 / 0.617 | 0.759 | 0.700 | 0.794 | 9 | 0.490 |
 | t2_ghep | 0.956 / 0.984 | 0.777 | 0.794 | 0.829 / 0.697 | 0.744 | 0.709 | 0.834 | 8 | 0.538 |
+| t2_pseudo | 0.940 / 0.978 | 0.783 | 0.791 | 0.877 / 0.634 | 0.751 | 0.678 | 0.820 | 6 | 0.526 |
 
 ## Độ dao động theo hạt giống — t2_truckx2 (seed 42, 0, 1)
 
@@ -65,3 +66,10 @@ So với T2 trung bình 3 seed:
 - **Giảm rõ: xe máy SOICT 0,829 (0,883 ± 0,001)**; test v10 0,744 (0,756 ± 0,005) hơi giảm.
 - Chẩn đoán trên 300 ảnh SOICT test (conf 0,25): hộp xe máy dự đoán vẫn cùng quy ước (cao bằng ~1,0 lần hộp người gán, IoU trung vị 0,73 vs 0,75) nhưng **sót nhiều hơn** (2.403 vs 1.851 / 8.023 xe máy không có hộp IoU ≥ 0,3) → model kém tự tin với xe máy nhỏ SOICT.
 - Nghi nguồn: 2.000 khung Đà Nẵng (camera thấp, xe máy to; preview thấy nhiều xe máy đang chạy không có nhãn). Đang chạy `t2_ghep_nocctv` (bỏ khung Đà Nẵng) để tách nguyên nhân.
+
+### T2 + nhãn giả thuần yolov8x (ngưỡng 0,6, 2.841 khung), 1 seed, 29/11
+So với T2 trung bình 3 seed:
+- Ngã tư xe máy 0,940 (0,903 ± 0,017, ~2 SD), ngã tư ô tô 0,783 (0,761 ± 0,005), mAP tập ngoài 0,526 (0,489 ± 0,001), camera VN 0,820 (0,803 ± 0,012). SOICT mAP50 0,791, test v10 0,751, xe tải 0,634 ≈ T2.
+- **Trái với dự đoán từ bước kiểm tra nhãn**, xe máy SOICT chỉ giảm nhẹ 0,877 (0,883 ± 0,001): nhiều khung SOICT bị loại vì không còn hộp nào (còn 563/878 ngày, 172/932 đêm), và phần lớn khung giữ lại là Đà Nẵng.
+- CẢNH BÁO vòng tròn: ngã tư, Ấn Độ, camera VN và "mAP tập ngoài" đều chấm theo nhãn yolov8x — model học trực tiếp nhãn yolov8x được lợi ở chính các thước đo này. Phần tăng đáng tin hơn là cột nhãn người gán: SOICT/v10 không đổi, tức nhãn giả **không làm hại** dữ liệu người gán; lợi thật trên camera ngoài cần nhãn sửa tay để khẳng định.
+- So với bản ghép: nhãn giả thuần giữ được xe máy SOICT (0,877 vs 0,829) nhưng xe tải thấp hơn (0,634 vs 0,697). Xe máy SOICT tụt ở bản ghép nhiều khả năng do nhãn người gán của khung mới (đang kiểm tra bằng `t2_ghep_nocctv`).
