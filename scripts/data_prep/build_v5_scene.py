@@ -110,14 +110,20 @@ def main():
     write_yaml("data_v5_scene.yaml", DST, "V5_scene: chia theo khung canh camera, bo Can Tho va VNv3")
 
     # Ban tron 2.000 anh COCO (chi them vao train)
-    coco = sorted(f for f in os.listdir(COCO_SRC / "images/train") if f.startswith("coco_") and is_img(f))
-    assert len(coco) == 5000, len(coco)
-    pick = sorted(random.Random(42).sample(coco, 2000))
-    items_c = {sp: list(lst) for sp, lst in items.items()}
-    items_c["train"] += [(COCO_SRC / "images/train" / f, COCO_SRC / "labels/train" / (f[:-4] + ".txt"), "coco")
-                         for f in pick]
-    stats_c = link_split(DST_COCO, items_c)
-    write_yaml("data_v5_scene_coco2k.yaml", DST_COCO, "V5_scene + 2.000 anh COCO trong tap huan luyen (val/test giu nguyen)")
+    if not (COCO_SRC / "images/train").is_dir():  # chi can de train ban tron COCO, khong can khi test
+        print(f"[bo qua] khong co {COCO_SRC} -> khong dung ban v5_scene_coco2k")
+        coco = None
+    else:
+        coco = sorted(f for f in os.listdir(COCO_SRC / "images/train") if f.startswith("coco_") and is_img(f))
+        assert len(coco) == 5000, len(coco)
+    pick, stats_c = [], {"train": {"images": 0, "boxes_per_class": {}}}
+    if coco:
+        pick = sorted(random.Random(42).sample(coco, 2000))
+        items_c = {sp: list(lst) for sp, lst in items.items()}
+        items_c["train"] += [(COCO_SRC / "images/train" / f, COCO_SRC / "labels/train" / (f[:-4] + ".txt"), "coco")
+                             for f in pick]
+        stats_c = link_split(DST_COCO, items_c)
+        write_yaml("data_v5_scene_coco2k.yaml", DST_COCO, "V5_scene + 2.000 anh COCO trong tap huan luyen (val/test giu nguyen)")
 
     # VN Aerial gop 635 anh lam mot tap kiem thu
     aer = {"test": [(AER_SRC / "images" / sp / f, AER_SRC / "labels" / sp / (f[:-4] + ".txt"), f"aerial_{sp}")
@@ -132,7 +138,8 @@ def main():
            "coco2k": {"source": str(COCO_SRC), "seed": 42, "files": pick[:5] + ["..."], "train": stats_c["train"]},
            "vn_aerial_all_test": stats_a["test"]}
     (DST / "manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
-    (DST_COCO / "coco2k_files.txt").write_text("\n".join(pick) + "\n")
+    if pick:
+        (DST_COCO / "coco2k_files.txt").write_text("\n".join(pick) + "\n")
     print(json.dumps({k: man[k] for k in ("scenes", "dropped_images", "v5_scene")}, indent=1, ensure_ascii=False))
     print("coco2k train:", stats_c["train"]["images"], stats_c["train"]["boxes_per_class"])
     print("aerial_all test:", stats_a["test"]["images"], stats_a["test"]["boxes_per_class"])
