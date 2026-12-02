@@ -155,6 +155,16 @@ ROWS = [
      "7 điểm mới: dao động giữa hạt giống (tới 3,84 điểm), đánh đổi khi làm sạch dữ liệu (cơ sở 0,7354 so với 0,7895 trên cùng cam_09 + "
      "cam_10), hậu xử lý, Faster R-CNN khớp quá sớm, lệch kích thước, nhãn có thể thiếu, phạm vi hẹp.",
      "Nêu trung thực điểm yếu của bản mới.", ["Chọn cấu hình đã tham khảo tập kiểm thử"], ["3,84 điểm", "0,7354", "0,7895"]),
+    ("Mục VI, điểm 1: dao động giữa hạt giống (sửa 02/12)",
+     "Chênh lệch theo từng hạt giống dưới 0,2 điểm, nhỏ hơn dao động giữa các hạt giống.",
+     "Hiệu số giữa hai lượt đơn lẻ có độ lệch chuẩn khoảng 2,38 điểm, nên mức hơn 2,95 điểm so với Faster R-CNN chưa đủ để xếp hạng "
+     "chắc chắn; Tóm tắt, Bảng IV và Kết luận cũng ghi đây là bằng chứng sơ bộ, cần lặp lại nhiều hạt giống.",
+     "Bản v5 đầu dùng ngưỡng \"hai điểm\", mâu thuẫn với dao động 3,84 điểm đo được.", ["dưới 0,2 điểm"],
+     ["2,38 điểm", "chưa phải thứ hạng đã được khẳng định", "cần lặp lại nhiều hạt giống để khẳng định"]),
+    ("Mục VI, điểm 6: ảnh SOICT Night (sửa 02/12)", "(không có)",
+     "Nêu bản SOICT Night trên Roboflow chỉ có ảnh đã tăng cường (độ sáng ±20%, xoay ±10° theo hộp nhãn); mỗi khung giữ một bản nên "
+     "không trùng giữa các tập, nhưng kết quả S04 ban đêm cần kiểm tra lại với ảnh gốc.",
+     "Phát hiện khi soát dữ liệu sau bản v5 đầu.", [], ["chỉ có ảnh đã tăng cường"]),
     ("Kết quả âm tính", "P2 giảm AP xe tải 12,27 điểm; tăng độ phân giải giảm 1,89 điểm …",
      "P2 và tăng độ phân giải giảm kết quả; p4_scale và lộ trình độ phân giải trong phạm vi dao động; giữ thí nghiệm nhãn giả, ghi rõ trên "
      "cách chia cũ.", "Số mới; thí nghiệm nhãn giả không chạy lại.", ["12,27 điểm"], ["thí nghiệm phụ trên cách chia trước đây"]),
@@ -166,6 +176,8 @@ ROWS = [
      "Trích dẫn cho phần chống quên, đánh số theo thứ tự xuất hiện.", [], ["Overcoming catastrophic forgetting", "Robust fine-tuning of zero-shot models"]),
     ("Lời cảm ơn", "Cảm ơn 6 bộ dữ liệu.", "Thêm COCO; ghi rõ Cần Thơ và VNv3 chỉ dùng trong bước kiểm tra nhãn.", "Phản ánh đúng dữ liệu đã dùng.",
      [], ["dùng trong bước kiểm tra nhãn"]),
+    ("Chú thích chân trang", "Ngày nộp bài: 22/11/2026.", "Ngày nộp bài: 22/11/2026; ngày nộp bản sửa: 02/12/2026.", "Ghi ngày nộp bản sửa.",
+     [], []),
     ("Độ dài", "9 trang.", "8 trang.", "", [], []),
 ]
 

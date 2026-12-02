@@ -69,45 +69,50 @@ pairs = {"cb": cm[1][2] + cm[2][1], "ct": cm[1][3] + cm[3][1], "bt": cm[2][3] + 
          "mo": sum(cm[0][j] for j in (1, 2, 3)) + sum(cm[i][0] for i in (1, 2, 3))}
 ctrl_sd_test = (cw0_t[1], cw05_t[1]); ctrl_sd_val = (CC["cw0_val_mAP50_95"][1], CC["cw05_val_mAP50_95"][1])
 TRAIN_BOX = sum(TC.values())
+seed_rng = max(cw0_t[2] + cw05_t[2]) - min(cw0_t[2] + cw05_t[2])   # chenh lech lon nhat giua 6 luot doi chung (test)
+pair_sd = 2 ** 0.5 * max(ctrl_sd_test)                            # do lech chuan cua hieu so hai luot chay don le
 FR_GPU = "15 epoch đầu" if False else None
 
 # ---------------- noi dung ----------------
 ABS_EN = (
     "Vietnamese traffic data come from many cameras, and frames from the same video or from the same camera scene are nearly "
-    "identical, so the evaluation of vehicle detectors is easily optimistic. This paper compares the one-stage detector YOLOv8s "
+    "identical, so the evaluation of vehicle detectors can easily be optimistic. This paper compares the one-stage detector YOLOv8s "
     "(11.1 million parameters) with the two-stage detector Faster R-CNN ResNet50-FPN (41.4 million parameters) on V5_scene, a set of "
     f"{(st['train']['images'] + st['val']['images'] + st['test']['images']):,} images with four classes built from three public "
     "sources and split by camera scene: day and night videos of the same scene are kept in one split, so the validation set and the "
     f"{TEST_N:,}-image test set (three scenes, day and night) share no scene with training. Two sources with an estimated missing-label "
     "rate above 15% were removed before training. All models are trained on the same training set, evaluated with the same tool "
     "(pycocotools, multi-label non-maximum suppression, up to 300 boxes per image), and the final YOLOv8s model is chosen on the "
-    "validation set with a rule fixed before seeing test results. Because fine-tuning on Vietnamese camera data can erase knowledge "
+    "validation set with a rule fixed before seeing test results. Because fine-tuning on Vietnamese camera data can erode knowledge "
     "learned from COCO, we also test two simple remedies: replaying 2,000 COCO images during training and WiSE-FT weight "
     "interpolation with the COCO weights, which needs no retraining. The selected model, YOLOv8s with WiSE-FT, reaches an mAP@0.5 "
     f"of {m(SEL):.4f} on the test set versus {m('frcnn'):.4f} for Faster R-CNN (difference {pte(bsel_fr['point'])} points, bootstrap 95% "
-    f"CI {cie(bsel_fr['ci95'])}), at about 6.4 times lower latency. WiSE-FT adds {pte(bsel_b['point'])} points over the fine-tuned "
-    f"baseline, and COCO replay adds {pte(acoco['point'])} points on the out-of-domain aerial-view set VN Aerial; neither method is "
+    f"CI {cie(bsel_fr['ci95'])}), with about 6.4 times lower latency. WiSE-FT adds {pte(bsel_b['point'], False)} points over the fine-tuned "
+    f"baseline, and COCO replay adds {pte(acoco['point'], False)} points on the out-of-domain aerial-view set VN Aerial; neither method is "
     f"best on both. Class weighting gives a small but consistent gain ({pte(b_ctrl['cw05_mean - cw0_mean']['point'])} points over three "
     f"seeds), smaller than the variation between seeds (standard deviation up to {pte(max(ctrl_sd_test), False)} points). Most "
-    "configurations were trained once, so differences of a few points between them are preliminary evidence.")
+    f"configurations, including both detectors, were trained once, and runs differing only in seed vary by up to "
+    f"{pte(seed_rng, False)} points on the test set, so the {pte(bsel_fr['point'], False)}-point lead is preliminary evidence rather "
+    "than a confirmed ranking.")
 TT_VI = (
     "Dữ liệu phương tiện giao thông Việt Nam đến từ nhiều camera, và các khung hình cùng video hoặc cùng khung cảnh camera gần như "
     "giống hệt nhau, nên việc đánh giá mô hình phát hiện dễ lạc quan. Bài báo so sánh bộ phát hiện một giai đoạn YOLOv8s (11,1 triệu "
     "tham số) với bộ phát hiện hai giai đoạn Faster R-CNN ResNet50-FPN (41,4 triệu tham số) trên bộ V5_scene gồm "
     f"{th(st['train']['images'] + st['val']['images'] + st['test']['images'])} ảnh bốn lớp từ ba nguồn công khai, chia tập theo khung "
     "cảnh camera: video ngày và đêm của cùng một khung cảnh luôn nằm trong cùng một tập, nên tập xác thực và tập kiểm thử "
-    f"{th(TEST_N)} ảnh (ba khung cảnh, cả ngày lẫn đêm) không chung khung cảnh với tập huấn luyện. Hai nguồn có tỉ lệ xe thiếu nhãn "
+    f"{th(TEST_N)} ảnh (ba khung cảnh, cả ngày lẫn đêm) không chung khung cảnh với tập huấn luyện. Hai nguồn có tỷ lệ xe thiếu nhãn "
     "ước tính trên 15% bị loại trước khi huấn luyện. Mọi mô hình được huấn luyện trên cùng tập huấn luyện, đánh giá bằng cùng công cụ "
     "(pycocotools, NMS đa nhãn, tối đa 300 hộp mỗi ảnh), và mô hình YOLOv8s cuối được chọn trên tập xác thực theo quy tắc đặt trước "
     "khi xem kết quả kiểm thử. Vì tinh chỉnh trên dữ liệu camera Việt Nam có thể làm mô hình quên kiến thức học từ COCO, chúng tôi thử "
     "thêm hai cách đơn giản: trộn lại 2.000 ảnh COCO khi huấn luyện và trộn trọng số WiSE-FT với trọng số COCO, không cần huấn luyện "
-    f"lại. Mô hình được chọn, YOLOv8s với WiSE-FT, đạt mAP@0,5 {f4(m(SEL))} trên tập kiểm thử so với {f4(m('frcnn'))} của Faster "
+    f"lại. Mô hình được chọn, YOLOv8s với WiSE-FT, đạt mAP@0,5 là {f4(m(SEL))} trên tập kiểm thử, so với {f4(m('frcnn'))} của Faster "
     f"R-CNN (hiệu số {pt(bsel_fr['point'])} điểm, khoảng tin cậy 95% bootstrap {ci(bsel_fr['ci95'])}), với độ trễ thấp hơn khoảng "
     f"6,4 lần. WiSE-FT tăng {pt(bsel_b['point'], False)} điểm so với mô hình tinh chỉnh cơ sở, còn trộn lại ảnh COCO tăng "
     f"{pt(acoco['point'], False)} điểm trên bộ ảnh góc nhìn trên cao VN Aerial (ngoài miền); không cách nào tốt nhất ở cả hai. Trọng số lớp "
     f"cho mức tăng nhỏ nhưng nhất quán ({pt(b_ctrl['cw05_mean - cw0_mean']['point'])} điểm qua ba hạt giống), nhỏ hơn dao động giữa "
-    f"các hạt giống (độ lệch chuẩn tới {pt(max(ctrl_sd_test), False)} điểm). Phần lớn cấu hình chỉ được huấn luyện một lần, nên chênh "
-    "lệch vài điểm giữa chúng là bằng chứng sơ bộ.")
+    f"các hạt giống (độ lệch chuẩn tới {pt(max(ctrl_sd_test), False)} điểm). Phần lớn cấu hình, kể cả hai bộ phát hiện, chỉ được "
+    f"huấn luyện một lần, trong khi các lượt chỉ khác hạt giống chênh nhau tới {pt(seed_rng, False)} điểm trên tập kiểm thử, nên mức "
+    f"hơn {pt(bsel_fr['point'], False)} điểm là bằng chứng sơ bộ chứ chưa phải thứ hạng đã được khẳng định.")
 IDX_EN = ("Object detection, YOLOv8, Faster R-CNN, data leakage, vehicle detection, out-of-domain evaluation, catastrophic "
           "forgetting, class imbalance.")
 IDX_VI = ("Phát hiện đối tượng; YOLOv8; Faster R-CNN; rò rỉ dữ liệu; phương tiện giao thông; đánh giá ngoài miền; quên kiến thức; "
@@ -147,7 +152,7 @@ CONTRIB = [
     "giải, lộ trình độ phân giải), cho thấy dao động giữa các hạt giống trên tập kiểm thử lớn hơn phần lớn các chênh lệch giữa cấu hình.",
 ]
 REL_FORGET_H = "Quên kiến thức khi tinh chỉnh"
-REL_FORGET = ("Khi tinh chỉnh một mạng đã huấn luyện trên dữ liệu mới, mạng có thể mất dần năng lực trên dữ liệu cũ; hiện tượng này "
+REL_FORGET = ("Khi một mạng đã huấn luyện được tinh chỉnh trên dữ liệu mới, nó có thể mất dần năng lực trên dữ liệu cũ; hiện tượng này "
               "được gọi là quên thảm họa [20]. Các cách giảm quên gồm học lại một phần dữ liệu cũ (replay) và giữ trọng số gần điểm "
               "khởi đầu. WiSE-FT [21] nội suy tuyến tính giữa trọng số trước và sau tinh chỉnh, không cần huấn luyện thêm, và cải thiện độ "
               "bền ngoài phân phối cho mô hình phân loại. Chúng tôi áp dụng hai ý tưởng đơn giản này cho bộ phát hiện YOLOv8s.")
@@ -156,13 +161,13 @@ DATA_A = [
     ("Bộ V5_scene dùng ba nguồn công khai theo giấy phép CC BY 4.0 trên Roboflow Universe: SOICT 2024 (camera ban ngày, TP.HCM), "
      "SOICT Night (camera ban đêm, TP.HCM) và Vietnam Vehicles v10 (Bảng I). Nhãn được quy đổi về bốn lớp: xe máy (motorcycle, hộp bao "
      "cả người lái), ô tô con (car), xe buýt (bus) và xe tải (truck, gồm cả container). Lớp duy nhất nằm ngoài bốn lớp là xe ba gác của "
-     "Vietnam Vehicles v10; lớp này bị loại bỏ thay vì gộp sang lớp gần nhất, và 420 ảnh không còn hộp nào sau khi loại bị bỏ khỏi bộ "
+     "Vietnam Vehicles v10; lớp này bị loại bỏ thay vì gộp sang lớp gần nhất, và 420 ảnh không còn hộp nào sau bước này được bỏ khỏi bộ "
      "dữ liệu."),
-    ("Trước khi huấn luyện, chúng tôi ước lượng tỉ lệ xe thiếu nhãn của từng nguồn: YOLOv8x (ảnh 1.280, ngưỡng tin cậy 0,4) đề xuất "
-     "các xe không trùng hộp nhãn nào (IoU < 0,3), rồi chia số đề xuất cho số hộp có nhãn. Tỉ lệ này là 36,5% ở Vietnamese Vehicle v3 "
-     "và 18,5% ở Vehicle Vietnam-CanTho, so với 9,4% ở SOICT 2024, 2,6% ở SOICT Night và khoảng 2,8% ở Vietnam Vehicles v10; xem bằng "
-     "mắt các ảnh có nhiều đề xuất nhất xác nhận nhiều xe nhìn rõ không có nhãn. Chúng tôi đặt trước ngưỡng 15% và loại hai nguồn vượt "
-     "ngưỡng (725 và 310 ảnh). Tỉ lệ của SOICT Night có thể thấp hơn thực tế vì YOLOv8x phát hiện kém ban đêm."),
+    ("Trước khi huấn luyện, chúng tôi ước lượng tỷ lệ xe thiếu nhãn của từng nguồn: YOLOv8x (ảnh 1.280, ngưỡng tin cậy 0,4) đề xuất "
+     "các xe không trùng hộp nhãn nào (IoU < 0,3), rồi chia số đề xuất cho số hộp có nhãn. Tỷ lệ này là 36,5% ở Vietnamese Vehicle v3 "
+     "và 18,5% ở Vehicle Vietnam-CanTho, so với 9,4% ở SOICT 2024, 2,6% ở SOICT Night và khoảng 2,8% ở Vietnam Vehicles v10; kiểm tra "
+     "trực quan các ảnh có nhiều đề xuất nhất cho thấy nhiều xe nhìn rõ nhưng không có nhãn. Chúng tôi đặt trước ngưỡng 15% và loại hai nguồn vượt "
+     "ngưỡng (725 và 310 ảnh). Tỷ lệ của SOICT Night có thể thấp hơn thực tế vì YOLOv8x phát hiện kém ban đêm."),
     (f"V5_scene có {th(st['train']['images'] + st['val']['images'] + st['test']['images'])} ảnh và "
      f"{th(st['train']['boxes'] + st['val']['boxes'] + st['test']['boxes'])} hộp giới hạn. Kiểm tra toàn vẹn nhãn tìm thấy 11 hộp trùng "
      "lặp hoàn toàn (3 ở tập huấn luyện, 8 ở tập kiểm thử); Ultralytics tự loại các hộp này, còn pycocotools vẫn tính. Theo cách phân "
@@ -174,7 +179,7 @@ DATA_A = [
      "từ các con số này.").replace(".", ".").replace("%)", "%)"),
 ]
 DATA_B = [
-    ("Chia theo video chưa đủ: hai video khác nhau vẫn có thể quay cùng một khung cảnh. So trực quan khung hình của từng camera SOICT "
+    ("Như đã nêu ở Mục II, chia theo video chưa đủ vì hai video khác nhau có thể quay cùng một khung cảnh. So trực quan khung hình của từng camera SOICT "
      "cho thấy ba camera đêm quay cùng khung cảnh với camera ngày: cam_03 với cam_01 và cam_02, cam_05 với cam_04, cam_08 với cam_07. "
      "Chúng tôi gộp mọi camera cùng khung cảnh thành một nhóm (S01, S04, S06, S07, S09, S10) và gán cả nhóm vào đúng một tập: S01 và S06 "
      "cho huấn luyện, S07 cho xác thực, S04, S09 và S10 cho kiểm thử (Bảng I). Toàn bộ Vietnam Vehicles v10 nằm trong tập huấn luyện, vì "
@@ -198,10 +203,10 @@ def cfg_epoch(run, extra=""):
 METH_BASE = [
     ("Mô hình cơ sở là YOLOv8s khởi tạo từ trọng số COCO [19], huấn luyện tối đa 40 epoch ở độ phân giải 960 × 960, batch 6, tốc độ "
      f"học ban đầu 0,005 với lịch cosine và mixup 0,1 [22]. Điểm lưu tốt nhất được chọn theo chỉ số fitness của Ultralytics trên tập xác "
-     f"thực (chỉ dựa trên mAP@0,5:0,95) và đạt ở epoch {EP['v5sc_baseline']['best_epoch']}. Đây là điểm xuất phát chung cho các cải "
+     f"thực (chỉ dựa trên mAP@0,5:0,95) và đạt được ở epoch {EP['v5sc_baseline']['best_epoch']}. Đây là điểm xuất phát chung cho các cải "
      "tiến bên dưới."),
-    ("Bảng II tóm tắt khởi tạo, số epoch thực chạy, kích thước ảnh, batch và tốc độ học của mọi cấu hình; siêu tham số giữ đúng như "
-     "trong thiết kế ban đầu của nghiên cứu, chỉ dữ liệu thay đổi. Mọi lượt chạy YOLO chỉ định tường minh bộ tối ưu SGD (động lượng "
+    ("Bảng II tóm tắt khởi tạo, số epoch thực chạy, kích thước ảnh, batch và tốc độ học của mọi cấu hình; siêu tham số giữ nguyên "
+     "như bản trước của nghiên cứu, chỉ dữ liệu thay đổi. Mọi lượt chạy YOLO chỉ định tường minh bộ tối ưu SGD (động lượng "
      "0,937), nên tốc độ học trong Bảng II là giá trị thực được dùng. Các siêu tham số còn lại (hộp 7,5, phân loại 0,5, DFL 1,5, lật "
      "ngang 0,5, mosaic 1,0, ba epoch khởi động) giữ mặc định của Ultralytics và giống nhau ở mọi cấu hình YOLO."),
 ]
@@ -223,7 +228,7 @@ METH_CW2 = ("Chỉ mất mát phân loại (BCE) được nhân trọng số; m�
             f"{f3(CW['motorcycle'])} (xe máy), {f3(CW['car'])} (ô tô), {f3(CW['bus'])} (xe buýt) và {f3(CW['truck'])} (xe tải). Mô hình có "
             "trọng số lớp, ký hiệu YOLOv8s-CW, được tinh chỉnh tối đa 15 epoch từ điểm lưu của mô hình cơ sở (khởi tạo ấm), tốc độ học "
             "0,001, hệ số tốc độ học cuối 0,1, batch 16, hạt giống 0, close_mosaic = 5 và dừng sớm sau 8 epoch không cải thiện; điểm lưu "
-            f"tốt nhất theo tập xác thực đạt ở epoch {EP['v5sc_cw']['best_epoch']}. Tham số copy_paste bằng 0,3 ở mô hình cơ sở và 0 ở "
+            f"tốt nhất theo tập xác thực đạt được ở epoch {EP['v5sc_cw']['best_epoch']}. Tham số copy_paste bằng 0,3 ở mô hình cơ sở và 0 ở "
             "YOLOv8s-CW; theo mã nguồn Ultralytics 8.4.126, phép tăng cường này trả nguyên nhãn khi ảnh không có nhãn đa giác, nên không "
             "có tác dụng với nhãn chỉ gồm hộp giới hạn.")
 METH_CW3 = ("Đối chứng trọng số lớp. Để tách tác dụng của trọng số lớp khỏi tác dụng của việc tinh chỉnh thêm, chúng tôi chạy lại phép "
@@ -242,13 +247,13 @@ METH_OTHERS = [
      "hai giai đoạn: 30 epoch, SGD (động lượng 0,9, Nesterov, weight decay 0,0005), batch 4 với tích lũy gradient hai bước, tốc độ học "
      "0,005 với hai epoch khởi động tuyến tính rồi lịch cosine về 0, độ chính xác hỗn hợp, cạnh ngắn của ảnh 800 và cạnh dài tối đa "
      "1.333, tăng cường lật ngang và màu sắc, hạt giống 42. Sau mỗi epoch, mô hình được đánh giá trên toàn bộ tập xác thực và điểm lưu có "
-     f"mAP@0,5 cao nhất được giữ lại; điểm lưu này đạt ở epoch {FR['best_epoch']}, sau đó mAP@0,5 trên tập xác thực giảm dần. Mô hình có "
+     f"mAP@0,5 cao nhất được giữ lại; điểm lưu này đạt được ở epoch {FR['best_epoch']}, sau đó mAP@0,5 trên tập xác thực giảm dần. Mô hình có "
      "41,4 triệu tham số, gấp khoảng 3,7 lần YOLOv8s (11,1 triệu). Khi suy luận để đánh giá, mô hình giữ tối đa 300 hộp mỗi ảnh với "
      "ngưỡng điểm 0,001 và NMS IoU 0,5."),
 ]
 METH_FORGET_H = "Chống quên kiến thức COCO"
 METH_FORGET = [
-    ("Chúng tôi thử hai cách đơn giản, đều áp dụng cho YOLOv8s. (1) Trộn lại ảnh COCO: huấn luyện mô hình cơ sở với đúng công thức "
+    ("Chúng tôi thử hai cách đơn giản, đều áp dụng cho YOLOv8s. (1) Trộn lại ảnh COCO: huấn luyện lại mô hình cơ sở với cùng công thức "
      "nhưng thêm 2.000 ảnh COCO train2017 có xe vào tập huấn luyện (chọn ngẫu nhiên với hạt giống 42 trong 5.000 ảnh có nhiều xe máy, ô "
      "tô và xe buýt), tức khoảng 26% số ảnh huấn luyện. Nhãn COCO được đổi theo quy ước của chúng tôi: hộp xe máy gộp với hộp người lái "
      "dùng nhãn người gốc của COCO; xe tải của COCO gộp cả xe bán tải nên không dùng làm nhãn mà tô xám vùng đó. Tập xác thực và kiểm thử "
@@ -271,7 +276,7 @@ METRIC = (f"Chúng tôi báo cáo Precision, Recall, mAP@0,5, mAP@0,5:0,95 và A
           "theo chuẩn COCO [19]: nhỏ (< 32² pixel), vừa (32²–96²) và lớn (> 96²).")
 RES_ENV = ("Các lượt huấn luyện YOLO, mọi phép đánh giá và đo tốc độ chạy trên một GPU NVIDIA RTX 3500 Ada Laptop 12 GB với Python "
            "3.10, PyTorch 2.7.1, TorchVision 0.22.1 và Ultralytics 8.4.126. Faster R-CNN được huấn luyện 11 epoch đầu trên GPU NVIDIA "
-           "Tesla T4 (Google Colab, Python 3.13) và các epoch còn lại trên GPU trên, cùng PyTorch 2.7.1 và cùng cấu hình; trạng thái bộ "
+           "Tesla T4 (Google Colab, Python 3.13) và các epoch còn lại trên GPU nói trên, cùng PyTorch 2.7.1 và cùng cấu hình; trạng thái bộ "
            "tối ưu, lịch tốc độ học và bộ sinh số ngẫu nhiên được nạp lại từ điểm lưu. Trừ thí nghiệm đối chứng trọng số lớp, mỗi cấu "
            f"hình chỉ được huấn luyện một lần. Để ước lượng độ bất định do chọn ảnh kiểm thử, chúng tôi lấy mẫu có hoàn lại {th(TEST_N)} "
            "ảnh kiểm thử 1.000 lần, tính mAP@0,5 của hai mô hình trên cùng mẫu và báo cáo khoảng tin cậy 95% của hiệu số theo phương pháp "
@@ -301,14 +306,15 @@ CLS_VI = {"motorcycle": "Xe máy", "car": "Ô tô", "bus": "Xe buýt", "truck": 
 TAB7 = [(CLS_VI[c], th(pc[c]["tp"]), th(pc[c]["fp"]), th(pc[c]["fn"]), f4(pc[c]["precision"]), f4(pc[c]["recall"])) for c in CLS]
 
 R_A1 = (f"Bảng III liệt kê mọi cấu hình YOLO. Theo quy tắc đặt trước, mô hình được chọn là WiSE-FT trên mô hình cơ sở với α = 0,7, "
-        f"có mAP@0,5:0,95 trên tập xác thực cao nhất ({f4(M[SEL]['val_mAP50_95'])}); trên tập kiểm thử, mô hình này đạt mAP@0,5 "
+        f"có mAP@0,5:0,95 trên tập xác thực cao nhất ({f4(M[SEL]['val_mAP50_95'])}); trên tập kiểm thử, mô hình này đạt mAP@0,5 là "
         f"{f4(m(SEL))}, hơn mô hình cơ sở {pt(bsel_b['point'], False)} điểm ({ci(bsel_b['ci95'])}). Các giá trị trên tập xác thực của mọi "
         f"cấu hình chỉ nằm trong khoảng {f4(min(M[k]['val_mAP50_95'] for _, k in YOLO_ROWS))}–"
         f"{f4(max(M[k]['val_mAP50_95'] for _, k in YOLO_ROWS))}, trong khi trên tập kiểm thử dao động rộng hơn nhiều. Ngay trong thí "
         "nghiệm đối chứng, sáu lượt chỉ khác hạt giống và cls_pw cho mAP@0,5 kiểm thử từ "
         f"{f4(min(cw0_t[2] + cw05_t[2]))} đến {f4(max(cw0_t[2] + cw05_t[2]))}, với độ lệch chuẩn {f4(cw0_t[1])} và {f4(cw05_t[1])} "
-        f"giữa ba hạt giống, so với {f4(ctrl_sd_val[0])} và {f4(ctrl_sd_val[1])} trên tập xác thực. Vì vậy chênh lệch dưới khoảng hai "
-        "điểm giữa các cấu hình chỉ chạy một lần chưa đủ để xếp hạng.")
+        f"giữa ba hạt giống, so với {f4(ctrl_sd_val[0])} và {f4(ctrl_sd_val[1])} trên tập xác thực. Vì vậy hiệu số giữa hai lượt chạy "
+        f"đơn lẻ có thể dao động khoảng ±{pt(pair_sd, False)} điểm (một độ lệch chuẩn), và chênh lệch cỡ vài điểm giữa các cấu hình chỉ "
+        "chạy một lần chưa đủ để xếp hạng.")
 R_A2 = (f"Trọng số lớp. Trung bình ba hạt giống, cls_pw = 0,5 đạt {f4(cw05_t[0])} và cls_pw = 0 đạt {f4(cw0_t[0])} trên tập kiểm thử; "
         f"chênh lệch theo từng hạt giống đều dương ({', '.join(pt(x) for x in seed_d)} điểm), trung bình "
         f"{pt(b_ctrl['cw05_mean - cw0_mean']['point'])} điểm ({ci(b_ctrl['cw05_mean - cw0_mean']['ci95'])}), và "
@@ -320,22 +326,23 @@ R_A2 = (f"Trọng số lớp. Trung bình ba hạt giống, cls_pw = 0,5 đạt 
 R_A3 = (f"Chống quên. WiSE-FT tăng mạnh kết quả trong miền mà không cần huấn luyện: {pt(bsel_b['point'])} điểm với mô hình cơ sở và "
         f"{pt(bwise_cw['point'])} điểm ({ci(bwise_cw['ci95'])}) với YOLOv8s-CW ở α = 0,7, nhưng gần như không đổi trên VN Aerial "
         f"({pt(asel_b['point'])} điểm, {ci(asel_b['ci95'])}). Ngược lại, trộn lại 2.000 ảnh COCO tăng {pt(acoco['point'], False)} điểm trên VN "
-        f"Aerial ({ci(acoco['ci95'])}) và {pt(bcoco['point'])} điểm trên tập kiểm thử ({ci(bcoco['ci95'])}). Hai cách cải thiện hai phía "
+        f"Aerial ({ci(acoco['ci95'])}) và {pt(bcoco['point'], False)} điểm trên tập kiểm thử ({ci(bcoco['ci95'])}). Hai cách cải thiện hai phía "
         "khác nhau, và không cấu hình nào tốt nhất ở cả hai tập.")
 R_A4 = (f"Các cấu hình khác (p4_scale, p4_imgsz1280, r_p2, r_progressive) không có mAP@0,5:0,95 trên tập xác thực cao nhất nên "
         f"không được chọn. Trên tập kiểm thử, r_p2 ({f4(m('v5sc_r_p2'))}) và p4_imgsz1280 chấm ở 1.280 "
         f"({f4(m('v5sc_p4_imgsz1280'))}; {f4(m('v5sc_p4_imgsz1280@960'))} nếu chấm ở 960) thấp hơn mô hình cơ sở; p4_scale "
         f"({f4(m('v5sc_p4_scale'))}) và r_progressive ({f4(m('v5sc_r_progressive'))}; {f4(m('v5sc_r_progressive@960'))} ở 960) cao hơn "
         "mô hình cơ sở nhưng trong phạm vi dao động giữa các hạt giống.")
-R_B1 = (f"Bảng IV so sánh các mô hình chính với Faster R-CNN. Trên tập kiểm thử, mô hình YOLOv8s được chọn đạt mAP@0,5 {f4(m(SEL))} "
+R_B1 = (f"Bảng IV so sánh các mô hình chính với Faster R-CNN. Trên tập kiểm thử, mô hình YOLOv8s được chọn đạt mAP@0,5 là {f4(m(SEL))} "
         f"và mAP@0,5:0,95 {f4(m(SEL, 'test', 'mAP50_95'))}, so với {f4(m('frcnn'))} và {f4(m('frcnn', 'test', 'mAP50_95'))} của Faster "
-        f"R-CNN: hiệu số mAP@0,5 là {pt(bsel_fr['point'])} điểm ({ci(bsel_fr['ci95'])}). Khi không dùng WiSE-FT, YOLOv8s-CW ngang Faster "
+        f"R-CNN: hiệu số mAP@0,5 là {pt(bsel_fr['point'])} điểm ({ci(bsel_fr['ci95'])}), tương đương dao động giữa các hạt giống (Mục VI). "
+        "Khi không dùng WiSE-FT, YOLOv8s-CW ngang Faster "
         f"R-CNN ({pt(bcw_fr['point'])} điểm, {ci(bcw_fr['ci95'])}) còn mô hình cơ sở thấp hơn {pt(-bb_fr['point'], False)} điểm "
         f"({ci(bb_fr['ci95'])}). Trên VN Aerial, mô hình được chọn và Faster R-CNN ngang nhau ({f4(m(SEL, 'aerial'))} so với "
         f"{f4(m('frcnn', 'aerial'))}; {pt(asel_fr['point'])} điểm, {ci(asel_fr['ci95'])}), còn mô hình trộn ảnh COCO cao nhất "
         f"({f4(m('v5sc_baseline_coco2k', 'aerial'))}). Bảng V tách kết quả theo khung cảnh: mô hình được chọn cao nhất trên S09 + S10 "
         f"({f4(m(SEL, 'test_s09s10_ngay'))} so với {f4(m('frcnn', 'test_s09s10_ngay'))} của Faster R-CNN), còn trên S04 "
-        f"xếp hạng khác hẳn: mô hình cơ sở cao nhất ở S04 ban ngày ({f4(m('v5sc_baseline', 'test_s04_ngay'))}) và Faster R-CNN cao nhất ở "
+        f"thứ hạng thay đổi: mô hình cơ sở cao nhất ở S04 ban ngày ({f4(m('v5sc_baseline', 'test_s04_ngay'))}) và Faster R-CNN cao nhất ở "
         f"S04 ban đêm ({f4(m('frcnn', 'test_s04_dem'))}, so với {f4(m(SEL, 'test_s04_dem'))} của mô hình được chọn). S04 có ít ảnh và ít "
         "xe hơn nên số liệu trên nhóm này dao động nhiều hơn.")
 _a = lambda k, c: M[k]["test"]["AP50_per_class"][c]
@@ -365,8 +372,8 @@ R_E1 = ("Độ trễ được đo ở đúng chế độ dùng để tính độ
         "so sánh tỷ lệ đo trong cùng phiên. Khi ghép với ByteTrack và vạch đếm ảo, toàn bộ quy trình trên một video 178 khung hình (1764 × "
         "948 pixel) đạt 77,1 khung hình/giây khi không ghi video và 41,8 khung hình/giây khi ghi video đầu ra.")
 DISC_OK = (f"Điều kết quả ủng hộ. Thứ nhất, khi huấn luyện trên cùng dữ liệu, đánh giá bằng cùng công cụ và cùng kiểu NMS đa nhãn, "
-           f"YOLOv8s được chọn trên tập xác thực chính xác hơn Faster R-CNN trong miền ({pt(bsel_fr['point'])} điểm mAP@0,5, "
-           f"{ci(bsel_fr['ci95'])}), ngang Faster R-CNN ngoài miền, trong khi nhanh hơn khoảng 6,4 lần và nhỏ hơn khoảng 3,7 lần về số "
+           f"mô hình YOLOv8s chọn theo tập xác thực cao hơn Faster R-CNN trong miền ở lượt huấn luyện này ({pt(bsel_fr['point'])} điểm "
+           f"mAP@0,5, {ci(bsel_fr['ci95'])}), ngang Faster R-CNN ngoài miền, trong khi nhanh hơn khoảng 6,4 lần và nhỏ hơn khoảng 3,7 lần về số "
            "tham số; không có WiSE-FT, YOLOv8s-CW ngang Faster R-CNN còn mô hình cơ sở thấp hơn. Thứ hai, tinh chỉnh trên dữ liệu camera Việt Nam đánh đổi "
            "giữa trong miền và ngoài miền: tinh chỉnh thêm tăng kết quả kiểm thử nhưng giảm trên VN Aerial, và hai cách chống quên đơn giản "
            "đều có tác dụng đo được, mỗi cách ở một phía (WiSE-FT trong miền, trộn lại ảnh COCO ngoài miền). Thứ ba, trọng số lớp cho mức "
@@ -375,9 +382,10 @@ DISC_OK = (f"Điều kết quả ủng hộ. Thứ nhất, khi huấn luyện tr
 DISC_NO_INTRO = "Điều kết quả chưa chứng minh. Chúng tôi lưu ý bảy điểm để người đọc không diễn giải quá mức."
 DISC_NO = [
     ("1) Dao động giữa các lần huấn luyện. Sáu lượt đối chứng chỉ khác hạt giống và cls_pw có mAP@0,5 kiểm thử chênh nhau tới "
-     f"{pt(max(cw0_t[2] + cw05_t[2]) - min(cw0_t[2] + cw05_t[2]), False)} điểm, dù gần như bằng nhau trên tập xác thực. Các cấu hình khác "
-     "chỉ chạy một lần, nên chênh lệch dưới khoảng hai điểm giữa chúng chưa đủ để xếp hạng; khoảng tin cậy bootstrap chỉ phản ánh việc "
-     "chọn ảnh kiểm thử."),
+     f"{pt(seed_rng, False)} điểm (độ lệch chuẩn tới {pt(max(ctrl_sd_test), False)} điểm), dù gần như bằng nhau trên tập xác thực. "
+     "Các cấu hình khác, kể cả mô hình được chọn và Faster R-CNN, chỉ chạy một lần; hiệu số giữa hai lượt đơn lẻ có độ lệch chuẩn "
+     f"khoảng {pt(pair_sd, False)} điểm, nên mức hơn {pt(bsel_fr['point'], False)} điểm so với Faster R-CNN chưa đủ để xếp hạng chắc "
+     "chắn; khoảng tin cậy bootstrap chỉ phản ánh việc chọn ảnh kiểm thử."),
     ("2) Đánh đổi của việc làm sạch dữ liệu. Loại hai nguồn thiếu nhãn và chuyển khung cảnh S04 sang tập kiểm thử làm tập huấn luyện "
      "chỉ còn 1.268 ảnh SOICT; trên cùng hai camera cam_09 và cam_10, mô hình cơ sở đạt "
      f"{f4(m('v5sc_baseline', 'test_s09s10_ngay'))}, thấp hơn 0,7895 khi huấn luyện cùng công thức trên cách chia trước đây (7.237 ảnh "
@@ -385,14 +393,16 @@ DISC_NO = [
     ("3) Phụ thuộc vào cách hậu xử lý. Cả hai bộ phát hiện được chấm với NMS đa nhãn; predict() mặc định của Ultralytics chỉ giữ một lớp "
      "cho mỗi hộp và cho độ chính xác thấp hơn, nên so sánh giữa bộ phát hiện cần nêu rõ cách hậu xử lý."),
     ("4) Hai mô hình khác cỡ và Faster R-CNN chỉ có một lượt. Faster R-CNN có 41,4 triệu tham số, được huấn luyện một lần trên hai loại "
-     f"GPU, và đạt tốt nhất trên tập xác thực ở epoch {FR['best_epoch']}/{FR['epochs_run']} rồi giảm dần, cho thấy khớp quá sớm; nhánh "
+     f"GPU, và đạt tốt nhất trên tập xác thực ở epoch {FR['best_epoch']}/{FR['epochs_run']} rồi giảm dần, cho thấy mô hình quá khớp sớm; nhánh "
      "YOLO được thử nhiều cấu hình hơn và có thêm WiSE-FT. So sánh cùng cỡ (Faster R-CNN với backbone nhỏ hơn hoặc YOLOv8 lớn hơn) và "
      "chống quên cho cả Faster R-CNN sẽ cho bức tranh đầy đủ hơn."),
     ("5) Lệch kích thước vật thể. Tập huấn luyện có 49,8% hộp lớn (chủ yếu từ ảnh chụp nhanh của Vietnam Vehicles v10) nhưng tập kiểm "
      "thử chỉ 7,5%, góp phần làm recall vật nhỏ thấp."),
     ("6) Nhãn có thể thiếu trong tập kiểm thử. Trên ảnh SOICT 2024 của tập huấn luyện, YOLOv8x đề xuất 753 xe không có nhãn (các đề "
      "xuất này chưa được duyệt bằng mắt), so với khoảng 8.000 hộp có nhãn; nhãn ban đêm cũng thưa hơn. Tập kiểm thử cùng nguồn nhưng chưa "
-     "được rà soát, nên độ chính xác tuyệt đối có thể bị đánh giá thấp; các mô hình vẫn được so trên cùng tệp nhãn."),
+     "được rà soát, nên độ chính xác tuyệt đối có thể bị đánh giá thấp; các mô hình vẫn được so trên cùng tệp nhãn. Ngoài ra, bản "
+     "SOICT Night trên Roboflow chỉ có ảnh đã tăng cường (độ sáng ±20%, xoay ±10° theo hộp nhãn); mỗi khung hình chỉ giữ một bản nên "
+     "không trùng giữa các tập, nhưng ảnh đêm có thể là bản đã biến đổi, nên kết quả S04 ban đêm cần kiểm tra lại với ảnh gốc."),
     ("7) Phạm vi dữ liệu hẹp. Tập kiểm thử có ba khung cảnh ở TP.HCM, VN Aerial gồm 8 đoạn video một kiểu góc nhìn, và phép đếm chưa "
      "được đánh giá trên video Việt Nam có nhãn."),
 ]
@@ -400,14 +410,14 @@ DISC_NEG = ("Kết quả âm tính. Đầu phát hiện P2 và tăng độ phân
             "giải không vượt mô hình cơ sở ngoài phạm vi dao động giữa các hạt giống. Trong một thí nghiệm phụ trên cách chia trước đây "
             "(tập xác thực chưa sạch), thêm 402 ảnh nhãn giả sinh tự động từ một video camera công khai vào 2.833 ảnh nhãn thật làm mAP@0,5 "
             "giảm 2,04 điểm. "
-            "Chúng tôi báo cáo các kết quả âm tính vì chúng cho thấy các cải tiến trực giác không tự động có hiệu quả trên dữ liệu này.")
+            "Chúng tôi báo cáo các kết quả âm tính vì chúng cho thấy các cải tiến tưởng như hiển nhiên không tự động mang lại hiệu quả trên dữ liệu này.")
 CONC1 = (f"Chúng tôi trình bày một đánh giá bộ phát hiện phương tiện giao thông Việt Nam trên bộ V5_scene gồm "
          f"{th(st['train']['images'] + st['val']['images'] + st['test']['images'])} ảnh bốn lớp, chia tập theo khung cảnh camera để tập "
          "xác thực và tập kiểm thử không chung khung cảnh với tập huấn luyện, và chọn mô hình bằng tập xác thực theo quy tắc đặt trước. "
          "Khi huấn luyện trên cùng tập, đánh giá bằng cùng công cụ và cùng kiểu NMS đa nhãn, YOLOv8s với WiSE-FT đạt mAP@0,5 "
-         f"{f4(m(SEL))} trên tập kiểm thử so với {f4(m('frcnn'))} của Faster R-CNN ResNet50-FPN ({ci(bsel_fr['ci95'])}), ngang nhau trên "
-         "VN Aerial, với độ trễ thấp hơn khoảng 6,4 lần và số tham số ít hơn khoảng 3,7 lần. Tinh chỉnh trên dữ liệu camera Việt Nam đánh "
-         f"đổi giữa trong miền và ngoài miền; WiSE-FT tăng {pt(bsel_b['point'], False)} điểm trong miền không cần huấn luyện, còn trộn lại ảnh "
+         f"là {f4(m(SEL))} trên tập kiểm thử, so với {f4(m('frcnn'))} của Faster R-CNN ResNet50-FPN ({ci(bsel_fr['ci95'])}; cần lặp "
+         "lại nhiều hạt giống để khẳng định), ngang nhau trên VN Aerial, với độ trễ thấp hơn khoảng 6,4 lần và số tham số ít hơn khoảng 3,7 lần. Tinh chỉnh trên dữ liệu camera Việt Nam đánh "
+         f"đổi giữa trong miền và ngoài miền; WiSE-FT tăng {pt(bsel_b['point'], False)} điểm trong miền mà không cần huấn luyện lại, còn trộn lại ảnh "
          f"COCO tăng {pt(acoco['point'], False)} điểm ngoài miền. Trọng số lớp chỉ cho mức tăng nhỏ "
          f"({pt(b_ctrl['cw05_mean - cw0_mean']['point'])} điểm) so với dao động giữa các hạt giống. Do phần lớn cấu hình chỉ được huấn luyện "
          "một lần, hai mô hình được so khác cỡ và tập kiểm thử chỉ có ba khung cảnh, các kết luận là bằng chứng sơ bộ.")
@@ -641,5 +651,20 @@ for i, r in enumerate(REFS):
 
 for el in out:
     SECT.addprevious(el)
+# chu thich chan trang: them ngay nop ban sua (chu bi tach run: "Ngày nộp bà" | "i: 22/11/2026" | ". ")
+OLD_D, NEW_D = "i: 22/11/2026", "i: 22/11/2026; ngày nộp bản sửa: 02/12/2026"
+_done = 0
+for _rel in doc.part.rels.values():
+    if _rel.reltype.endswith("/footnotes"):
+        _fp = _rel.target_part
+        if hasattr(_fp, "_element"):
+            for _t in _fp._element.iter(qn("w:t")):
+                if _t.text == OLD_D:
+                    _t.text = NEW_D; _done += 1
+        else:
+            _x = _fp.blob.decode("utf-8")
+            _done = _x.count(f">{OLD_D}</w:t>")
+            _fp._blob = _x.replace(f">{OLD_D}</w:t>", f">{NEW_D}</w:t>").encode("utf-8")
+assert _done == 1, f"khong sua duoc ngay nop trong footnotes ({_done})"
 doc.save(DST)
 print("saved", DST)

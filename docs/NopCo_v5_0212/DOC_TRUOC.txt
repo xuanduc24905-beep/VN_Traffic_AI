@@ -1,0 +1,14 @@
+Bộ nộp cô – bài báo SSRC v5, Nhóm 02 (02/12/2026)
+
+GỬI CÔ:
+  01_BaiBao_v5.pdf / .docx        bài báo bản sạch (8 trang)
+  02_BaiBao_v5_DanhDau.pdf        tô vàng phần mới hoặc đã sửa so với bản nộp 22/11
+  03_PhanHoi_PhanBien_v5.pdf      thư trả lời hai người đánh giá
+  04_BangSoSanh_v4_v5.pdf         bảng từng chỗ sửa, có cả phần bị xóa của bản cũ
+  05_ThuGuiCo.docx / .txt         thư tóm tắt đã cải thiện gì (.txt để dán vào email)
+
+CHUẨN BỊ THUYẾT TRÌNH:
+  ThuyetTrinh_HoiDong/ThuyetMinh_HoiDong.docx   kịch bản theo slide, câu hỏi hội đồng, số liệu cần nhớ
+
+Tài liệu nội bộ của nhóm (không cần gửi cô) vẫn ở docs/paper/: Nhom02_VanDe_KetQua_v4_v5.docx, Nhom02_PhuongPhap_ThongSo_v5.docx, CHECKPOINTS_v5.md.
+Thư mục này được sinh lại bằng: python scripts/report/build_bo_nop_v5.py

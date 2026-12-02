@@ -55,15 +55,82 @@ sánh hai cách chống quên đơn giản, đo trên dữ liệu có nhãn ngư
 | Trọng số lớp (TB 3 hạt giống) | dưới 0,2 điểm | {pt(CC['boot_test']['cw05_mean - cw0_mean']['point'])} điểm {ci(CC['boot_test']['cw05_mean - cw0_mean']['ci95'])}, dương ở cả 3 hạt giống |
 
 Giá trị tuyệt đối thấp hơn bản trước, chủ yếu vì tập huấn luyện bị bớt dữ liệu (bỏ hai nguồn thiếu nhãn, chuyển một khung cảnh sang
-tập kiểm thử); điều này được nêu rõ trong mục Thảo luận.
+tập kiểm thử); điều này được nêu rõ trong mục Thảo luận. Mức hơn {pt(d('test', SEL + ' - frcnn')['point'], False)} điểm so với Faster R-CNN
+mới đo trên một lượt huấn luyện của mỗi mô hình và tương đương dao động giữa các hạt giống (mục 4), nên bài trình bày đây là bằng
+chứng sơ bộ, cần lặp lại với nhiều hạt giống để khẳng định.
 
 ## 4. Huấn luyện một lần (Người đánh giá C)
 
 Sáu lượt đối chứng cho thấy dao động giữa các hạt giống trên tập kiểm thử lên tới {pt(max(CC['cw0_test_mAP50'][2] + CC['cw05_test_mAP50'][2]) - min(CC['cw0_test_mAP50'][2] + CC['cw05_test_mAP50'][2]), False)} điểm, lớn
-hơn nhiều so với trên tập xác thực. Bài nêu rõ chênh lệch dưới khoảng hai điểm giữa các cấu hình chạy một lần chưa đủ để xếp hạng,
-và giữ kết luận ở mức bằng chứng sơ bộ.
+hơn nhiều so với trên tập xác thực; hiệu số giữa hai lượt chạy đơn lẻ có độ lệch chuẩn khoảng {pt(2 ** 0.5 * max(CC['cw0_test_mAP50'][1], CC['cw05_test_mAP50'][1]), False)} điểm.
+Vì vậy bài nêu rõ các chênh lệch cỡ vài điểm giữa những cấu hình chỉ chạy một lần, kể cả giữa mô hình được chọn và Faster R-CNN,
+chưa đủ để xếp hạng chắc chắn, và giữ kết luận ở mức bằng chứng sơ bộ.
+
+## 5. Hạn chế mới phát hiện về dữ liệu
+
+Khi soát lại dữ liệu, nhóm em thấy bản SOICT Night trên Roboflow chỉ có ảnh đã tăng cường (độ sáng ±20%, xoay ±10° theo hộp nhãn).
+Mỗi khung hình chỉ được giữ một bản nên không có ảnh trùng giữa các tập, nhưng ảnh ban đêm có thể là bản đã biến đổi. Bài đã ghi
+điểm này trong mục Thảo luận (điểm 6); kết quả ban đêm ở khung cảnh S04 cần được kiểm tra lại với ảnh gốc.
 
 Nhóm em xin cảm ơn.
 """
 (ROOT / "docs/paper/PhanHoi_PhanBien_v5.md").write_text(txt, encoding="utf-8")
 print("saved docs/paper/PhanHoi_PhanBien_v5.md")
+
+# ---- ban Word (chuyen markdown don gian: tieu de, gach dau dong, chu dam, bang) ----
+import re
+from docx import Document
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt
+
+doc = Document()
+stl = doc.styles["Normal"]; stl.font.name = "Times New Roman"; stl.font.size = Pt(12)
+stl.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+for sec in doc.sections:
+    sec.left_margin = sec.right_margin = Cm(2.2); sec.top_margin = sec.bottom_margin = Cm(2)
+
+
+def add_inline(par, text):
+    for i, part in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
+        if part:
+            par.add_run(part).bold = bool(i % 2)
+
+
+blocks, cur = [], []
+for line in txt.splitlines():
+    if not line.strip():
+        if cur: blocks.append(cur); cur = []
+    else:
+        cur.append(line)
+if cur: blocks.append(cur)
+for blk in blocks:
+    if blk[0].startswith("# "):
+        doc.add_heading(blk[0][2:], 1); blk = blk[1:]
+        if not blk: continue
+    if blk[0].startswith("## "):
+        doc.add_heading(blk[0][3:], 2); blk = blk[1:]
+        if not blk: continue
+    if blk[0].startswith("|"):
+        rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in blk if not re.match(r"^\|[-| ]+\|$", l)]
+        t = doc.add_table(rows=len(rows), cols=len(rows[0])); t.style = "Table Grid"
+        for r, row in enumerate(rows):
+            for c, v in enumerate(row):
+                cell = t.cell(r, c); cell.text = ""
+                add_inline(cell.paragraphs[0], v)
+                for run in cell.paragraphs[0].runs:
+                    run.font.size = Pt(10); run.bold = run.bold or r == 0
+        doc.add_paragraph()
+        continue
+    # doan thuong va gach dau dong; dong thut vao la phan tiep cua dong truoc
+    items = []  # (kieu, text)
+    for l in blk:
+        if l.startswith("- "):
+            items.append(["b", l[2:]])
+        elif items and (l.startswith(" ") or items[-1][0] == "p"):
+            items[-1][1] += " " + l.strip()
+        else:
+            items.append(["p", l.strip()])
+    for kind, it in items:
+        add_inline(doc.add_paragraph(style="List Bullet") if kind == "b" else doc.add_paragraph(), it)
+doc.save(ROOT / "docs/paper/PhanHoi_PhanBien_v5.docx")
+print("saved docs/paper/PhanHoi_PhanBien_v5.docx")

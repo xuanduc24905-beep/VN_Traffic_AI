@@ -39,12 +39,21 @@ sánh hai cách chống quên đơn giản, đo trên dữ liệu có nhãn ngư
 | Trọng số lớp (TB 3 hạt giống) | dưới 0,2 điểm | +0,89 điểm [+0,69; +1,03], dương ở cả 3 hạt giống |
 
 Giá trị tuyệt đối thấp hơn bản trước, chủ yếu vì tập huấn luyện bị bớt dữ liệu (bỏ hai nguồn thiếu nhãn, chuyển một khung cảnh sang
-tập kiểm thử); điều này được nêu rõ trong mục Thảo luận.
+tập kiểm thử); điều này được nêu rõ trong mục Thảo luận. Mức hơn 2,95 điểm so với Faster R-CNN
+mới đo trên một lượt huấn luyện của mỗi mô hình và tương đương dao động giữa các hạt giống (mục 4), nên bài trình bày đây là bằng
+chứng sơ bộ, cần lặp lại với nhiều hạt giống để khẳng định.
 
 ## 4. Huấn luyện một lần (Người đánh giá C)
 
 Sáu lượt đối chứng cho thấy dao động giữa các hạt giống trên tập kiểm thử lên tới 3,84 điểm, lớn
-hơn nhiều so với trên tập xác thực. Bài nêu rõ chênh lệch dưới khoảng hai điểm giữa các cấu hình chạy một lần chưa đủ để xếp hạng,
-và giữ kết luận ở mức bằng chứng sơ bộ.
+hơn nhiều so với trên tập xác thực; hiệu số giữa hai lượt chạy đơn lẻ có độ lệch chuẩn khoảng 2,38 điểm.
+Vì vậy bài nêu rõ các chênh lệch cỡ vài điểm giữa những cấu hình chỉ chạy một lần, kể cả giữa mô hình được chọn và Faster R-CNN,
+chưa đủ để xếp hạng chắc chắn, và giữ kết luận ở mức bằng chứng sơ bộ.
+
+## 5. Hạn chế mới phát hiện về dữ liệu
+
+Khi soát lại dữ liệu, nhóm em thấy bản SOICT Night trên Roboflow chỉ có ảnh đã tăng cường (độ sáng ±20%, xoay ±10° theo hộp nhãn).
+Mỗi khung hình chỉ được giữ một bản nên không có ảnh trùng giữa các tập, nhưng ảnh ban đêm có thể là bản đã biến đổi. Bài đã ghi
+điểm này trong mục Thảo luận (điểm 6); kết quả ban đêm ở khung cảnh S04 cần được kiểm tra lại với ảnh gốc.
 
 Nhóm em xin cảm ơn.

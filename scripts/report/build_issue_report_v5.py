@@ -77,7 +77,8 @@ ISSUES = [
      ["Chọn cấu hình đã tham khảo tập kiểm thử"], ["Quy tắc chọn mô hình được đặt trước"]),
     ("5. Phần lớn cấu hình chỉ huấn luyện một lần",
      "Người đánh giá C; bài v4 tự nêu.",
-     "Giữ 6 lượt đối chứng ba hạt giống; báo cáo dao động giữa hạt giống và ngưỡng khoảng hai điểm để xếp hạng.",
+     "Giữ 6 lượt đối chứng ba hạt giống; báo cáo dao động giữa hạt giống; ghi rõ mức hơn 2,95 điểm so với Faster R-CNN cũng nằm "
+     "trong dao động này (độ lệch chuẩn của hiệu số hai lượt đơn lẻ khoảng 2,38 điểm) nên là bằng chứng sơ bộ.",
      "outputs/v5_scene_eval/paper_numbers.json (clspw_control)",
      "Độ lệch giữa hạt giống 0,3–0,4 điểm (đo bằng Ultralytics).",
      f"mAP@0,5 kiểm thử của 6 lượt từ {f4(min(seeds))} đến {f4(max(seeds))} (chênh {pt(max(seeds) - min(seeds), False)} điểm); "
@@ -133,11 +134,11 @@ ISSUES = [
      ["bằng hai cách"], ["pycocotools trên cùng tệp nhãn"]),
     ("12. Vấn đề còn mở: ảnh đêm có thể là bản đã tăng cường",
      "Phát hiện khi lập tài liệu này (README của bộ SOICT Night trên Roboflow).",
-     "Chưa xử lý. Bộ gốc chỉ có split train, 13.834 file từ khoảng 2.322 khung hình, sinh bằng tăng cường (độ sáng ±20%, xoay ±10° cả "
+     "Đã nêu trong bài v5 (Mục VI, điểm 6), chưa kiểm tra lại với ảnh gốc. Bộ gốc chỉ có split train, 13.834 file từ khoảng 2.322 khung hình, sinh bằng tăng cường (độ sáng ±20%, xoay ±10° cả "
      "hộp nhãn); bộ của nhóm giữ mỗi khung một bản, có thể là bản đã xoay. Cần tải lại bản không tăng cường để kiểm tra.",
      "data/raw_soict_night/README.roboflow.txt",
      "Không biết.",
-     "Không biết; ảnh hưởng S04 ban đêm (tập kiểm thử), cam_03 (huấn luyện), cam_08 (xác thực). Nên nêu nếu được hỏi khi phản biện.",
+     "Chưa đo được; ảnh hưởng S04 ban đêm (tập kiểm thử), cam_03 (huấn luyện), cam_08 (xác thực). Đã ghi là hạn chế trong bài.",
      [], []),
 ]
 
