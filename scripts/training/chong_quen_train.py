@@ -14,6 +14,9 @@ Mọi run dùng đúng cấu hình S2 (V6split, không freeze, 30 epoch, imgsz 9
                 không trùng (build_v6split_pseudo.py --mode ghep); t2_ghep_nocctv: bỏ khung Đà Nẵng (--no-cctv)
   t2_tron     : ghép cho khung SOICT/VNv3 + nhãn giả thuần cho khung Đà Nẵng (--mode tron)
   g_e50 / g_lam04 / g_lam20 : như t2_ghep_nocctv nhưng 50 epoch (close_mosaic 10) / λ_rel 0.4 / λ_rel 2.0
+  cs_*     : CUỐI KÌ trên bộ chia theo khung cảnh CK_scene (build_ck_scene.py), 30 epoch, bảng ablation:
+             cs_default (Ultralytics mặc định, imgsz 640) → cs_recipe (RECIPE) → cs_l2sp → cs_coco → cs_tx2 → cs_full;
+             cs_full chạy 3 seed (42, 0, 1); cs_lam04 / cs_lam20: cs_full với λ_rel 0,4 / 2,0
   probe    : chạy ngắn với λ = 0 để đo λ_c (xem dưới) và kiểm tra trainer
 
 Cài đặt: phạt được cộng trực tiếp vào gradient trong optimizer_step (sau khi unscale AMP, trước clip/step):
@@ -50,6 +53,11 @@ DATA_PSEUDO_70 = ROOT / "data" / "data_v6split_pseudo_c70.yaml"  # ngưỡng 0.7
 DATA_GHEP = ROOT / "data" / "data_v6split_pseudo_ghep.yaml"  # T2 + khung VN nhãn người gán + bù yolov8x 0.6
 DATA_GHEP_50 = ROOT / "data" / "data_v6split_pseudo_c50_ghep.yaml"
 DATA_GHEP_70 = ROOT / "data" / "data_v6split_pseudo_c70_ghep.yaml"
+CK = {k: ROOT / "data" / f"data_ck_scene{v}.yaml" for k, v in
+      (("D0", ""), ("D1", "_coco"), ("D2", "_coco_tx2"), ("D3", "_full"))}  # build_ck_scene.py
+# Cấu hình "mặc định Ultralytics" (cs_default): chỉ đặt số epoch, batch, seed; còn lại mặc định (imgsz 640,
+# tăng cường mặc định, lr tuyến tính, không L2-SP). cache="disk" chỉ để nhanh, không đổi kết quả.
+DEFAULT_ARGS = dict(imgsz=640, batch=16, cache="disk", workers=8, save_period=10, exist_ok=True)
 RUNS = ROOT / "runs" / "detect"
 COCO = ROOT / "yolov8s.pt"
 S2_BEST = ROOT / "runs" / "detect" / "v6split_f2_nofreeze" / "weights" / "best.pt"
@@ -80,6 +88,15 @@ RUNS_CFG = {
     "g_e50": dict(name="ck_g_e50", lam=1.0, epochs=50, data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),
     "g_lam04": dict(name="ck_g_lam04", lam=0.4, data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),
     "g_lam20": dict(name="ck_g_lam20", lam=2.0, data=ROOT / "data" / "data_v6split_pseudo_ghep_nocctv.yaml"),
+    # ---- Cuối kì trên bộ chia theo khung cảnh CK_scene (build_ck_scene.py), mọi run 30 epoch ----
+    "cs_default": dict(name="cs_default", lam=None, default=True, epochs=30, data=CK["D0"]),  # Ultralytics mặc định
+    "cs_recipe": dict(name="cs_recipe", lam=None, epochs=30, data=CK["D0"]),  # + RECIPE (imgsz 960, tăng cường)
+    "cs_l2sp": dict(name="cs_l2sp", lam=1.0, epochs=30, data=CK["D0"]),  # + L2-SP
+    "cs_coco": dict(name="cs_coco", lam=1.0, epochs=30, data=CK["D1"]),  # + 5.000 ảnh COCO
+    "cs_tx2": dict(name="cs_tx2", lam=1.0, epochs=30, data=CK["D2"]),  # + nhân đôi ảnh có xe tải
+    "cs_full": dict(name="cs_full", lam=1.0, epochs=30, data=CK["D3"]),  # + khung SOICT thêm (cấu hình cuối)
+    "cs_lam04": dict(name="cs_lam04", lam=0.4, epochs=30, data=CK["D3"]),
+    "cs_lam20": dict(name="cs_lam20", lam=2.0, epochs=30, data=CK["D3"]),
     "probe": dict(name="cq_probe", lam=0.0, probe=True),
 }
 
@@ -176,6 +193,9 @@ def run(key: str, seed: int = SEED):
     last = out / "weights" / "last.pt"
     if last.exists() and not probe:
         YOLO(str(last)).train(resume=True, trainer=trainer)
+    elif cfg.get("default"):
+        YOLO(str(COCO)).train(data=str(cfg["data"]), seed=seed, epochs=recipe["epochs"], patience=recipe["epochs"],
+                              project=str(RUNS), name=name, **DEFAULT_ARGS)
     else:
         YOLO(str(COCO)).train(data=str(cfg.get("data", DATA)), seed=seed, patience=recipe["epochs"], freeze=None, project=str(RUNS),
                               name=name, trainer=trainer, **recipe)

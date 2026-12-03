@@ -1,0 +1,12 @@
+# CK_scene D0: V5_scene, chuyển S09 (cam_09) sang train — build_ck_scene.py
+path: /home/xuand/vn_traffic_ai/data/merged_ck_scene
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 4
+names:
+  0: motorcycle
+  1: car
+  2: bus
+  3: truck

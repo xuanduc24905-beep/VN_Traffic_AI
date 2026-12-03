@@ -4,7 +4,8 @@
 # Bước:
 #   seeds   : T2 với seed 0 và 1 (2 run x 30 epoch) rồi chấm điểm
 #   pseudo  : T2 + nhãn giả yolov8x (khoá p6) rồi chấm điểm
-#   <key>   : run bất kì trong chong_quen_train.py; model eval cùng tên key
+#   soup    : model soup 3 seed cs_full (soup_cuoi_ki.py) + chấm điểm
+#   <key> [seed] [ten_eval] : run bất kì trong chong_quen_train.py; model eval cùng tên key
 # Run nào đủ số epoch thì bỏ qua, run dở thì chong_quen_train.py tự resume từ last.pt.
 # Toàn bộ thân script nằm trong hàm main → sửa file khi đang chạy không làm hỏng tiến trình đang chạy.
 main() {
@@ -31,13 +32,18 @@ train_one() {
     (( n < ep )) && { log "LOI: $run dung o $n/$ep epoch"; return 1; }
     log "Xong train $run ($n epoch)"
 }
-evalm() { log "Cham diem $*"; "$PY" scripts/evaluation/eval_chong_quen.py --models "$@" >> "outputs/ck_eval.log" 2>&1; log "Xong cham diem $*"; }
+evalm() {
+    local ev=scripts/evaluation/eval_chong_quen.py
+    [[ $1 == cs_* ]] && ev=scripts/evaluation/eval_cuoi_ki.py  # run cuối kì trên bộ CK_scene
+    log "Cham diem $*"; "$PY" "$ev" --models "$@" >> "outputs/ck_eval.log" 2>&1; log "Xong cham diem $*"; }
 
 case "${1:-}" in
     seeds)
         train_one t2_truckx2 0 cq_l2sp_coco5k_truckx2_s0 30
         train_one t2_truckx2 1 cq_l2sp_coco5k_truckx2_s1 30
         evalm t2_truckx2_s0 t2_truckx2_s1 ;;
+    soup)  # trung bình trọng số 3 seed cs_full rồi chấm điểm (cần đủ 3 run)
+        "$PY" scripts/evaluation/soup_cuoi_ki.py >> outputs/ck_eval.log 2>&1 && evalm cs_full_soup coco_yolov8s ;;
     *)
         [[ -n "${1:-}" ]] || { echo "Can ten buoc"; exit 2; }
         key=$1; seed=${2:-42}
