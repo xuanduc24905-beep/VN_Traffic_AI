@@ -1,0 +1,1393 @@
+{
+ "cs_default": {
+  "weights": "runs/detect/cs_default/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.6612,
+    "recall_car": 0.3223,
+    "n_pred": 403,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.7869,
+    "recall_car": 0.4808,
+    "n_pred": 685,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.3181,
+     "car": 0.1577,
+     "bus": 0.1905,
+     "truck": 0.1821
+    },
+    "recall_all": 0.1889,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 806,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.1475,
+     "car": 0.1403,
+     "bus": 0.1765,
+     "truck": 0.2973
+    },
+    "recall_all": 0.1643,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 192,
+    "giant_boxes": 6
+   }
+  },
+  "imgsz": 640,
+  "val": {
+   "mAP50": 0.8054,
+   "mAP50_95": 0.5093,
+   "AP50": {
+    "motorcycle": 0.8056,
+    "car": 0.7842,
+    "bus": 0.7812,
+    "truck": 0.8508
+   }
+  },
+  "test_test": {
+   "mAP50": 0.6177,
+   "mAP50_95": 0.3555,
+   "AP50": {
+    "motorcycle": 0.7512,
+    "car": 0.6268,
+    "bus": 0.4708,
+    "truck": 0.6219
+   }
+  },
+  "test_day": {
+   "mAP50": 0.6319,
+   "mAP50_95": 0.3587,
+   "AP50": {
+    "motorcycle": 0.7641,
+    "car": 0.6429,
+    "bus": 0.4781,
+    "truck": 0.6427
+   }
+  },
+  "test_night": {
+   "mAP50": 0.5648,
+   "mAP50_95": 0.4505,
+   "AP50": {
+    "motorcycle": 0.5588,
+    "car": 0.6865,
+    "truck": 0.449
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.6389,
+   "mAP50_95": 0.3967,
+   "AP50": {
+    "motorcycle": 0.9407,
+    "car": 0.3886,
+    "bus": 0.6789,
+    "truck": 0.5474
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.5648,
+   "mAP50_95": 0.4505,
+   "AP50": {
+    "motorcycle": 0.5588,
+    "car": 0.6865,
+    "truck": 0.449
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.6613,
+   "mAP50_95": 0.3737,
+   "AP50": {
+    "motorcycle": 0.744,
+    "car": 0.7886,
+    "bus": 0.4592,
+    "truck": 0.6536
+   }
+  },
+  "aerial": {
+   "mAP50": 0.3235,
+   "mAP50_95": 0.1766,
+   "AP50": {
+    "motorcycle": 0.408,
+    "car": 0.3864,
+    "bus": 0.1848,
+    "truck": 0.3149
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.1744,
+   "mAP50_95": 0.0902,
+   "AP50": {
+    "motorcycle": 0.178,
+    "car": 0.3025,
+    "bus": 0.1061,
+    "truck": 0.1111
+   }
+  }
+ },
+ "cs_full": {
+  "weights": "runs/detect/cs_full/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9781,
+    "recall_car": 0.7417,
+    "n_pred": 797,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9945,
+    "recall_car": 0.8414,
+    "n_pred": 1293,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.366,
+     "car": 0.7125,
+     "bus": 0.9048,
+     "truck": 0.8797
+    },
+    "recall_all": 0.6717,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 2545,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.6885,
+     "car": 0.7506,
+     "bus": 0.8529,
+     "truck": 0.8649
+    },
+    "recall_all": 0.7653,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 874,
+    "giant_boxes": 8
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8193,
+   "mAP50_95": 0.5164,
+   "AP50": {
+    "motorcycle": 0.8534,
+    "car": 0.7428,
+    "bus": 0.8002,
+    "truck": 0.8808
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7775,
+   "mAP50_95": 0.4368,
+   "AP50": {
+    "motorcycle": 0.8879,
+    "car": 0.8553,
+    "bus": 0.585,
+    "truck": 0.7818
+   }
+  },
+  "test_day": {
+   "mAP50": 0.7817,
+   "mAP50_95": 0.4345,
+   "AP50": {
+    "motorcycle": 0.8909,
+    "car": 0.8633,
+    "bus": 0.5919,
+    "truck": 0.7808
+   }
+  },
+  "test_night": {
+   "mAP50": 0.8212,
+   "mAP50_95": 0.5989,
+   "AP50": {
+    "motorcycle": 0.8598,
+    "car": 0.8088,
+    "truck": 0.795
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.7641,
+   "mAP50_95": 0.4862,
+   "AP50": {
+    "motorcycle": 0.9473,
+    "car": 0.6514,
+    "bus": 0.7195,
+    "truck": 0.7383
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.8212,
+   "mAP50_95": 0.5989,
+   "AP50": {
+    "motorcycle": 0.8598,
+    "car": 0.8088,
+    "truck": 0.795
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.7876,
+   "mAP50_95": 0.4331,
+   "AP50": {
+    "motorcycle": 0.8825,
+    "car": 0.8938,
+    "bus": 0.5857,
+    "truck": 0.7882
+   }
+  },
+  "aerial": {
+   "mAP50": 0.5583,
+   "mAP50_95": 0.2648,
+   "AP50": {
+    "motorcycle": 0.4329,
+    "car": 0.7857,
+    "bus": 0.4116,
+    "truck": 0.6031
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.4939,
+   "mAP50_95": 0.3276,
+   "AP50": {
+    "motorcycle": 0.2328,
+    "car": 0.7258,
+    "bus": 0.6403,
+    "truck": 0.3767
+   }
+  }
+ },
+ "cs_recipe": {
+  "weights": "runs/detect/cs_recipe/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.8525,
+    "recall_car": 0.3376,
+    "n_pred": 454,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.918,
+    "recall_car": 0.4962,
+    "n_pred": 818,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.2527,
+     "car": 0.2302,
+     "bus": 0.2857,
+     "truck": 0.2474
+    },
+    "recall_all": 0.2366,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 1163,
+    "giant_boxes": 11
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.3115,
+     "car": 0.4675,
+     "bus": 0.9118,
+     "truck": 0.6757
+    },
+    "recall_all": 0.5054,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 546,
+    "giant_boxes": 18
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8321,
+   "mAP50_95": 0.5472,
+   "AP50": {
+    "motorcycle": 0.8887,
+    "car": 0.7932,
+    "bus": 0.7818,
+    "truck": 0.8646
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7234,
+   "mAP50_95": 0.4242,
+   "AP50": {
+    "motorcycle": 0.8728,
+    "car": 0.8315,
+    "bus": 0.5165,
+    "truck": 0.6729
+   }
+  },
+  "test_day": {
+   "mAP50": 0.7334,
+   "mAP50_95": 0.4213,
+   "AP50": {
+    "motorcycle": 0.8711,
+    "car": 0.849,
+    "bus": 0.5377,
+    "truck": 0.6758
+   }
+  },
+  "test_night": {
+   "mAP50": 0.8269,
+   "mAP50_95": 0.6843,
+   "AP50": {
+    "motorcycle": 0.8996,
+    "car": 0.8812,
+    "truck": 0.6999
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.792,
+   "mAP50_95": 0.4965,
+   "AP50": {
+    "motorcycle": 0.9402,
+    "car": 0.8136,
+    "bus": 0.7843,
+    "truck": 0.6302
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.8269,
+   "mAP50_95": 0.6843,
+   "AP50": {
+    "motorcycle": 0.8996,
+    "car": 0.8812,
+    "truck": 0.6999
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.74,
+   "mAP50_95": 0.4221,
+   "AP50": {
+    "motorcycle": 0.8754,
+    "car": 0.8804,
+    "bus": 0.5169,
+    "truck": 0.6873
+   }
+  },
+  "aerial": {
+   "mAP50": 0.4171,
+   "mAP50_95": 0.1889,
+   "AP50": {
+    "motorcycle": 0.3925,
+    "car": 0.6176,
+    "bus": 0.2639,
+    "truck": 0.3943
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.2633,
+   "mAP50_95": 0.1608,
+   "AP50": {
+    "motorcycle": 0.1273,
+    "car": 0.4002,
+    "bus": 0.3935,
+    "truck": 0.1323
+   }
+  }
+ },
+ "cs_l2sp": {
+  "weights": "runs/detect/cs_l2sp/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.918,
+    "recall_car": 0.665,
+    "n_pred": 837,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9781,
+    "recall_car": 0.7519,
+    "n_pred": 1265,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.2462,
+     "car": 0.2897,
+     "bus": 0.5238,
+     "truck": 0.3265
+    },
+    "recall_all": 0.288,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 1507,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.4754,
+     "car": 0.7013,
+     "bus": 0.8529,
+     "truck": 0.8514
+    },
+    "recall_all": 0.7058,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 801,
+    "giant_boxes": 7
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8152,
+   "mAP50_95": 0.5167,
+   "AP50": {
+    "motorcycle": 0.8567,
+    "car": 0.7282,
+    "bus": 0.7924,
+    "truck": 0.8835
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7219,
+   "mAP50_95": 0.4004,
+   "AP50": {
+    "motorcycle": 0.8834,
+    "car": 0.7749,
+    "bus": 0.5026,
+    "truck": 0.7269
+   }
+  },
+  "test_day": {
+   "mAP50": 0.731,
+   "mAP50_95": 0.4001,
+   "AP50": {
+    "motorcycle": 0.8833,
+    "car": 0.7956,
+    "bus": 0.5235,
+    "truck": 0.7215
+   }
+  },
+  "test_night": {
+   "mAP50": 0.8224,
+   "mAP50_95": 0.6077,
+   "AP50": {
+    "motorcycle": 0.8853,
+    "car": 0.7765,
+    "truck": 0.8054
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.6932,
+   "mAP50_95": 0.427,
+   "AP50": {
+    "motorcycle": 0.9512,
+    "car": 0.4301,
+    "bus": 0.6255,
+    "truck": 0.7659
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.8224,
+   "mAP50_95": 0.6077,
+   "AP50": {
+    "motorcycle": 0.8853,
+    "car": 0.7765,
+    "truck": 0.8054
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.751,
+   "mAP50_95": 0.4069,
+   "AP50": {
+    "motorcycle": 0.8773,
+    "car": 0.8915,
+    "bus": 0.5141,
+    "truck": 0.7211
+   }
+  },
+  "aerial": {
+   "mAP50": 0.4491,
+   "mAP50_95": 0.1862,
+   "AP50": {
+    "motorcycle": 0.2835,
+    "car": 0.6918,
+    "bus": 0.2766,
+    "truck": 0.5446
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.3115,
+   "mAP50_95": 0.1935,
+   "AP50": {
+    "motorcycle": 0.1361,
+    "car": 0.4409,
+    "bus": 0.4538,
+    "truck": 0.2151
+   }
+  }
+ },
+ "cs_coco": {
+  "weights": "runs/detect/cs_coco/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9617,
+    "recall_car": 0.7673,
+    "n_pred": 854,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9945,
+    "recall_car": 0.8619,
+    "n_pred": 1413,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.3922,
+     "car": 0.6776,
+     "bus": 0.9048,
+     "truck": 0.8213
+    },
+    "recall_all": 0.6452,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 2383,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.6557,
+     "car": 0.7792,
+     "bus": 0.9118,
+     "truck": 0.8919
+    },
+    "recall_all": 0.7888,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 915,
+    "giant_boxes": 10
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8072,
+   "mAP50_95": 0.5076,
+   "AP50": {
+    "motorcycle": 0.8386,
+    "car": 0.7571,
+    "bus": 0.7732,
+    "truck": 0.8601
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7526,
+   "mAP50_95": 0.4157,
+   "AP50": {
+    "motorcycle": 0.8796,
+    "car": 0.832,
+    "bus": 0.5843,
+    "truck": 0.7147
+   }
+  },
+  "test_day": {
+   "mAP50": 0.7559,
+   "mAP50_95": 0.4125,
+   "AP50": {
+    "motorcycle": 0.8835,
+    "car": 0.8404,
+    "bus": 0.5896,
+    "truck": 0.7101
+   }
+  },
+  "test_night": {
+   "mAP50": 0.7844,
+   "mAP50_95": 0.5577,
+   "AP50": {
+    "motorcycle": 0.8265,
+    "car": 0.7551,
+    "truck": 0.7716
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.7276,
+   "mAP50_95": 0.4551,
+   "AP50": {
+    "motorcycle": 0.9418,
+    "car": 0.5266,
+    "bus": 0.6623,
+    "truck": 0.7795
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.7844,
+   "mAP50_95": 0.5577,
+   "AP50": {
+    "motorcycle": 0.8265,
+    "car": 0.7551,
+    "truck": 0.7716
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.7663,
+   "mAP50_95": 0.4139,
+   "AP50": {
+    "motorcycle": 0.8747,
+    "car": 0.8849,
+    "bus": 0.5906,
+    "truck": 0.7149
+   }
+  },
+  "aerial": {
+   "mAP50": 0.5541,
+   "mAP50_95": 0.2624,
+   "AP50": {
+    "motorcycle": 0.4246,
+    "car": 0.8002,
+    "bus": 0.4203,
+    "truck": 0.5713
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.4954,
+   "mAP50_95": 0.323,
+   "AP50": {
+    "motorcycle": 0.2529,
+    "car": 0.7388,
+    "bus": 0.631,
+    "truck": 0.3588
+   }
+  }
+ },
+ "cs_tx2": {
+  "weights": "runs/detect/cs_tx2/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9836,
+    "recall_car": 0.7647,
+    "n_pred": 838,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9945,
+    "recall_car": 0.8824,
+    "n_pred": 1366,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.3682,
+     "car": 0.6874,
+     "bus": 0.8571,
+     "truck": 0.8454
+    },
+    "recall_all": 0.6502,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 2397,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.6393,
+     "car": 0.761,
+     "bus": 0.8824,
+     "truck": 0.8108
+    },
+    "recall_all": 0.7617,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 873,
+    "giant_boxes": 9
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8065,
+   "mAP50_95": 0.5064,
+   "AP50": {
+    "motorcycle": 0.8429,
+    "car": 0.7109,
+    "bus": 0.7961,
+    "truck": 0.8761
+   }
+  },
+  "test_test": {
+   "mAP50": 0.735,
+   "mAP50_95": 0.404,
+   "AP50": {
+    "motorcycle": 0.8752,
+    "car": 0.8196,
+    "bus": 0.5486,
+    "truck": 0.6964
+   }
+  },
+  "test_day": {
+   "mAP50": 0.742,
+   "mAP50_95": 0.4028,
+   "AP50": {
+    "motorcycle": 0.8829,
+    "car": 0.8283,
+    "bus": 0.5559,
+    "truck": 0.701
+   }
+  },
+  "test_night": {
+   "mAP50": 0.7318,
+   "mAP50_95": 0.5273,
+   "AP50": {
+    "motorcycle": 0.7963,
+    "car": 0.7702,
+    "truck": 0.6288
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.7105,
+   "mAP50_95": 0.4491,
+   "AP50": {
+    "motorcycle": 0.9399,
+    "car": 0.4247,
+    "bus": 0.7349,
+    "truck": 0.7427
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.7318,
+   "mAP50_95": 0.5273,
+   "AP50": {
+    "motorcycle": 0.7963,
+    "car": 0.7702,
+    "truck": 0.6288
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.7534,
+   "mAP50_95": 0.4037,
+   "AP50": {
+    "motorcycle": 0.8742,
+    "car": 0.8921,
+    "bus": 0.5418,
+    "truck": 0.7055
+   }
+  },
+  "aerial": {
+   "mAP50": 0.5459,
+   "mAP50_95": 0.2576,
+   "AP50": {
+    "motorcycle": 0.3949,
+    "car": 0.8238,
+    "bus": 0.4194,
+    "truck": 0.5454
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.5009,
+   "mAP50_95": 0.322,
+   "AP50": {
+    "motorcycle": 0.2471,
+    "car": 0.7479,
+    "bus": 0.6221,
+    "truck": 0.3865
+   }
+  }
+ },
+ "cs_full_s0": {
+  "weights": "runs/detect/cs_full_s0/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9836,
+    "recall_car": 0.7903,
+    "n_pred": 868,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 1.0,
+    "recall_car": 0.8696,
+    "n_pred": 1349,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.3747,
+     "car": 0.7076,
+     "bus": 0.9048,
+     "truck": 0.8213
+    },
+    "recall_all": 0.6632,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 2400,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.623,
+     "car": 0.7922,
+     "bus": 0.9118,
+     "truck": 0.8919
+    },
+    "recall_all": 0.7942,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 890,
+    "giant_boxes": 9
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8219,
+   "mAP50_95": 0.5208,
+   "AP50": {
+    "motorcycle": 0.8562,
+    "car": 0.7564,
+    "bus": 0.7884,
+    "truck": 0.8867
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7728,
+   "mAP50_95": 0.4282,
+   "AP50": {
+    "motorcycle": 0.8862,
+    "car": 0.8541,
+    "bus": 0.5998,
+    "truck": 0.7513
+   }
+  },
+  "test_day": {
+   "mAP50": 0.7787,
+   "mAP50_95": 0.4262,
+   "AP50": {
+    "motorcycle": 0.8918,
+    "car": 0.8642,
+    "bus": 0.6121,
+    "truck": 0.7468
+   }
+  },
+  "test_night": {
+   "mAP50": 0.8164,
+   "mAP50_95": 0.6034,
+   "AP50": {
+    "motorcycle": 0.839,
+    "car": 0.7968,
+    "truck": 0.8132
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.7877,
+   "mAP50_95": 0.497,
+   "AP50": {
+    "motorcycle": 0.9495,
+    "car": 0.7175,
+    "bus": 0.7342,
+    "truck": 0.7496
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.8164,
+   "mAP50_95": 0.6034,
+   "AP50": {
+    "motorcycle": 0.839,
+    "car": 0.7968,
+    "truck": 0.8132
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.7831,
+   "mAP50_95": 0.4238,
+   "AP50": {
+    "motorcycle": 0.8842,
+    "car": 0.892,
+    "bus": 0.6024,
+    "truck": 0.7537
+   }
+  },
+  "aerial": {
+   "mAP50": 0.5509,
+   "mAP50_95": 0.2531,
+   "AP50": {
+    "motorcycle": 0.4245,
+    "car": 0.7863,
+    "bus": 0.4437,
+    "truck": 0.5492
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.4799,
+   "mAP50_95": 0.317,
+   "AP50": {
+    "motorcycle": 0.2494,
+    "car": 0.7551,
+    "bus": 0.6429,
+    "truck": 0.2721
+   }
+  }
+ },
+ "cs_full_s1": {
+  "weights": "runs/detect/cs_full_s1/weights/best.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9563,
+    "recall_car": 0.7775,
+    "n_pred": 862,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9945,
+    "recall_car": 0.8772,
+    "n_pred": 1425,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.3943,
+     "car": 0.7316,
+     "bus": 0.8571,
+     "truck": 0.8625
+    },
+    "recall_all": 0.6878,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 2486,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.6721,
+     "car": 0.7688,
+     "bus": 0.9118,
+     "truck": 0.8784
+    },
+    "recall_all": 0.7816,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 890,
+    "giant_boxes": 8
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8269,
+   "mAP50_95": 0.5264,
+   "AP50": {
+    "motorcycle": 0.8524,
+    "car": 0.7592,
+    "bus": 0.804,
+    "truck": 0.8922
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7625,
+   "mAP50_95": 0.4238,
+   "AP50": {
+    "motorcycle": 0.8891,
+    "car": 0.8464,
+    "bus": 0.6005,
+    "truck": 0.7142
+   }
+  },
+  "test_day": {
+   "mAP50": 0.7688,
+   "mAP50_95": 0.4212,
+   "AP50": {
+    "motorcycle": 0.8925,
+    "car": 0.8559,
+    "bus": 0.605,
+    "truck": 0.7216
+   }
+  },
+  "test_night": {
+   "mAP50": 0.7837,
+   "mAP50_95": 0.5733,
+   "AP50": {
+    "motorcycle": 0.8563,
+    "car": 0.7989,
+    "truck": 0.6958
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.7681,
+   "mAP50_95": 0.4878,
+   "AP50": {
+    "motorcycle": 0.9498,
+    "car": 0.6604,
+    "bus": 0.7173,
+    "truck": 0.7449
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.7837,
+   "mAP50_95": 0.5733,
+   "AP50": {
+    "motorcycle": 0.8563,
+    "car": 0.7989,
+    "truck": 0.6958
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.7788,
+   "mAP50_95": 0.4218,
+   "AP50": {
+    "motorcycle": 0.8842,
+    "car": 0.8873,
+    "bus": 0.6028,
+    "truck": 0.741
+   }
+  },
+  "aerial": {
+   "mAP50": 0.5563,
+   "mAP50_95": 0.2628,
+   "AP50": {
+    "motorcycle": 0.4575,
+    "car": 0.7946,
+    "bus": 0.4121,
+    "truck": 0.5609
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.4916,
+   "mAP50_95": 0.3293,
+   "AP50": {
+    "motorcycle": 0.2458,
+    "car": 0.7648,
+    "bus": 0.6307,
+    "truck": 0.3251
+   }
+  }
+ },
+ "cs_full_soup": {
+  "weights": "weights/soup/cs_full_soup.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9727,
+    "recall_car": 0.7954,
+    "n_pred": 883,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9945,
+    "recall_car": 0.8824,
+    "n_pred": 1407,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.3747,
+     "car": 0.755,
+     "bus": 0.9048,
+     "truck": 0.8969
+    },
+    "recall_all": 0.7051,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 2595,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.7049,
+     "car": 0.787,
+     "bus": 0.8824,
+     "truck": 0.8919
+    },
+    "recall_all": 0.7978,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 930,
+    "giant_boxes": 9
+   }
+  },
+  "imgsz": 960,
+  "val": {
+   "mAP50": 0.8185,
+   "mAP50_95": 0.5161,
+   "AP50": {
+    "motorcycle": 0.8569,
+    "car": 0.74,
+    "bus": 0.7966,
+    "truck": 0.8804
+   }
+  },
+  "test_test": {
+   "mAP50": 0.7687,
+   "mAP50_95": 0.4226,
+   "AP50": {
+    "motorcycle": 0.8858,
+    "car": 0.8528,
+    "bus": 0.6056,
+    "truck": 0.7306
+   }
+  },
+  "test_day": {
+   "mAP50": 0.7741,
+   "mAP50_95": 0.42,
+   "AP50": {
+    "motorcycle": 0.8906,
+    "car": 0.8632,
+    "bus": 0.613,
+    "truck": 0.7297
+   }
+  },
+  "test_night": {
+   "mAP50": 0.7951,
+   "mAP50_95": 0.5753,
+   "AP50": {
+    "motorcycle": 0.8548,
+    "car": 0.7774,
+    "truck": 0.7532
+   }
+  },
+  "test_cam04": {
+   "mAP50": 0.7607,
+   "mAP50_95": 0.4764,
+   "AP50": {
+    "motorcycle": 0.944,
+    "car": 0.6541,
+    "bus": 0.7447,
+    "truck": 0.7001
+   }
+  },
+  "test_cam05": {
+   "mAP50": 0.7951,
+   "mAP50_95": 0.5753,
+   "AP50": {
+    "motorcycle": 0.8548,
+    "car": 0.7774,
+    "truck": 0.7532
+   }
+  },
+  "test_cam10": {
+   "mAP50": 0.7814,
+   "mAP50_95": 0.4192,
+   "AP50": {
+    "motorcycle": 0.8829,
+    "car": 0.8926,
+    "bus": 0.6051,
+    "truck": 0.7449
+   }
+  },
+  "aerial": {
+   "mAP50": 0.5628,
+   "mAP50_95": 0.2612,
+   "AP50": {
+    "motorcycle": 0.444,
+    "car": 0.794,
+    "bus": 0.4312,
+    "truck": 0.5819
+   }
+  },
+  "ext_map": {
+   "mAP50": 0.4829,
+   "mAP50_95": 0.3245,
+   "AP50": {
+    "motorcycle": 0.2343,
+    "car": 0.7529,
+    "bus": 0.6319,
+    "truck": 0.3124
+   }
+  }
+ },
+ "coco_yolov8s": {
+  "weights": "yolov8s.pt",
+  "deploy": {
+   "0.25": {
+    "recall_moto": 0.9399,
+    "recall_car": 0.7698,
+    "n_pred": 708,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   },
+   "0.1": {
+    "recall_moto": 0.9945,
+    "recall_car": 0.9361,
+    "n_pred": 1563,
+    "n_ref": {
+     "moto": 183,
+     "car": 391
+    }
+   }
+  },
+  "ext": {
+   "india": {
+    "recall": {
+     "motorcycle": 0.5294,
+     "car": 0.557,
+     "bus": 0.7619,
+     "truck": 0.8351
+    },
+    "recall_all": 0.5849,
+    "n_gt": {
+     "motorcycle": 459,
+     "car": 1833,
+     "bus": 21,
+     "truck": 291
+    },
+    "n_pred": 1851,
+    "giant_boxes": 0
+   },
+   "vncctv": {
+    "recall": {
+     "motorcycle": 0.7541,
+     "car": 0.6909,
+     "bus": 0.7941,
+     "truck": 0.8649
+    },
+    "recall_all": 0.7274,
+    "n_gt": {
+     "motorcycle": 61,
+     "car": 385,
+     "bus": 34,
+     "truck": 74
+    },
+    "n_pred": 588,
+    "giant_boxes": 7
+   }
+  }
+ }
+}

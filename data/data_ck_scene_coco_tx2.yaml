@@ -1,0 +1,12 @@
+# CK_scene D2: D1 + nhân đôi ảnh VN có xe tải — build_ck_scene.py
+path: /home/xuand/vn_traffic_ai/data/merged_ck_scene_coco_tx2
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 4
+names:
+  0: motorcycle
+  1: car
+  2: bus
+  3: truck

@@ -1,0 +1,13 @@
+# VN Aerial gop 635 anh, CHI dung split test (train/val chi la cho trong)
+# sinh boi scripts/data_prep/build_v5_scene.py
+path: /home/xuand/vn_traffic_ai/data/vn_vehicles_aerial_all
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 4
+names:
+  0: motorcycle
+  1: car
+  2: bus
+  3: truck

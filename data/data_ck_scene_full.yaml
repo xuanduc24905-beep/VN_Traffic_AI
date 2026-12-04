@@ -1,0 +1,12 @@
+# CK_scene D3: D2 + khung SOICT camera train (nhãn người gán + bù yolov8x 0,6) — build_ck_scene.py
+path: /home/xuand/vn_traffic_ai/data/merged_ck_scene_full
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 4
+names:
+  0: motorcycle
+  1: car
+  2: bus
+  3: truck

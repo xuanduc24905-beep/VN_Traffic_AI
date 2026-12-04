@@ -1,0 +1,23 @@
+Tiêu đề: [SSRC] Nhóm 02 gửi cô bản sửa v5 theo phản biện
+
+Kính gửi cô,
+
+Em là Đặng Xuân Đức, thay mặt nhóm 02 gửi cô bản sửa v5 của bài báo SSRC theo góp ý của hai người đánh giá. Em xin tóm tắt những gì nhóm đã làm lại so với bản nộp ngày 22/11 để cô tiện xem.
+
+1. Chia lại dữ liệu theo khung cảnh camera (Người đánh giá B, C). Bản trước chia theo video nên tập xác thực vẫn chung khung cảnh với tập huấn luyện. Bản này gộp video ngày và đêm của cùng khung cảnh vào một tập, nên tập xác thực và tập kiểm thử không còn chung khung cảnh nào với tập huấn luyện; kiểm tra băm ảnh không tìm thấy ảnh gần trùng giữa các tập. Tập kiểm thử mở rộng từ 2 camera ban ngày (1.500 ảnh) lên 3 khung cảnh có cả ban đêm (2.196 ảnh). Nhóm cũng loại hai nguồn thiếu nhãn theo ngưỡng 15% đặt trước (Cần Thơ 725 ảnh, Vietnamese Vehicle v3 310 ảnh).
+
+2. Chọn mô hình bằng tập xác thực sạch. Bản trước chọn mô hình cuối sau khi xem kết quả kiểm thử. Bản này ghi quy tắc chọn trước (mAP@0,5:0,95 cao nhất trên tập xác thực) và chỉ dùng tập kiểm thử để báo cáo.
+
+3. Huấn luyện lại toàn bộ. 14 lượt YOLOv8s (gồm 6 lượt đối chứng ba hạt giống) và Faster R-CNN 30 epoch thay vì 8 epoch, tổng khoảng 14,6 giờ GPU.
+
+4. Bổ sung tính mới (Người đánh giá B). Nhóm thêm câu hỏi về việc mô hình quên kiến thức COCO khi tinh chỉnh trên dữ liệu Việt Nam và so sánh hai cách chống quên: trộn trọng số WiSE-FT tăng 6,07 điểm mAP@0,5 trên tập kiểm thử, còn trộn lại 2.000 ảnh COCO tăng 11,08 điểm trên bộ ảnh ngoài miền VN Aerial.
+
+5. Kết quả chính thay đổi. Mô hình được chọn đạt mAP@0,5 là 0,7721 so với 0,7426 của Faster R-CNN (+2,95 điểm, khoảng tin cậy [+2,10; +3,91]) và ngang nhau ngoài miền. Vì dao động giữa các hạt giống trên tập kiểm thử lên tới 3,84 điểm, bài trình bày mức hơn này là bằng chứng sơ bộ. Trọng số lớp tăng 0,89 điểm, dương ở cả ba hạt giống.
+
+6. Hạn chế nhóm tự nêu. Điểm tuyệt đối thấp hơn bản trước vì tập huấn luyện mất khoảng 55% ảnh camera sau khi làm sạch; ngoài ra nhóm phát hiện bản SOICT Night trên Roboflow chỉ có ảnh đã tăng cường và đã ghi điểm này trong phần Thảo luận.
+
+Em gửi kèm: bài v5 (bản sạch), bản đánh dấu phần sửa, thư trả lời người đánh giá và bảng so sánh v4–v5. Bài vẫn 8 trang. Em mong cô xem và góp ý thêm để nhóm hoàn thiện trước khi nộp.
+
+Em cảm ơn cô ạ.
+
+Đặng Xuân Đức (thay mặt nhóm 02)
